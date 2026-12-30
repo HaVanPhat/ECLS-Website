@@ -137,7 +137,12 @@ using (var scope = app.Services.CreateScope())
 
     if (app.Environment.IsDevelopment())
     {
-        await SampleDataSeeder.SeedAsync(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await SampleDataSeeder.SeedAsync(db);
+        await SampleCatalogSeeder.SeedAsync(
+            db,
+            scope.ServiceProvider.GetRequiredService<ProductImageStorage>(),
+            Path.Combine(app.Environment.ContentRootPath, "Data", "SampleImages"));
     }
 }
 
