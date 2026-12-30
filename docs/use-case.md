@@ -1,6 +1,6 @@
 # Danh sách use case
 
-> Trạng thái: bản 24, cập nhật 30/12/2026: lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
+> Trạng thái: bản 25, cập nhật 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
 
 **Use case** là một việc mà người dùng làm được trên hệ thống để đạt một mục đích, ví dụ "Đặt hàng". Nó mô tả người dùng làm gì, chưa nói tới code hay bảng dữ liệu.
 
@@ -45,7 +45,7 @@ Chatbot không đặt hàng và không thêm sản phẩm vào giỏ.
 | NV02 | Cập nhật trạng thái đơn | Chuyển đơn sang bước tiếp theo, xem mục 5 |
 | NV03 | Hủy đơn hàng | Hủy được tới trước khi đơn "Hoàn thành", ví dụ khách không nhận hàng. Bắt buộc nhập lý do. Tồn kho được cộng lại |
 | NV04 | Quản lý danh mục | Tìm theo tên, thêm, sửa danh mục. Chỉ xóa được danh mục chưa có sản phẩm |
-| NV05 | Quản lý sản phẩm | Lọc theo danh mục, giá, tồn kho, hiển thị và tìm theo tên. Thêm, sửa thông tin, đơn vị tính, phân loại và giá; tải ảnh hoặc dán ảnh đã sao chép; ẩn hoặc hiện sản phẩm, phân loại |
+| NV05 | Quản lý sản phẩm | Lọc theo danh mục, giá, tồn kho, hiển thị và tìm theo tên. Thêm, sửa thông tin, đơn vị tính, phân loại và giá; tải ảnh hoặc dán ảnh đã sao chép; ẩn hoặc hiện sản phẩm, phân loại. Danh sách mặc định chỉ hiện hàng đang bán. Xóa hẳn được sản phẩm chưa có trong đơn hàng nào, đã có thì chỉ ẩn được |
 | NV06 | Cập nhật tồn kho | Sửa số lượng còn lại của từng phân loại |
 | NV07 | Xem công việc | Xem ghi chú, hạn, trạng thái, tải file giao việc và file báo cáo. Mặc định hiện việc của mình, chọn được "Việc của mọi người". Lý do trả lại chỉ người làm và Quản trị viên thấy. Nút "Quản trị" và mục "Công việc" hiện số việc chưa xem của mình, tự đánh dấu đã xem hoặc chưa xem được |
 | NV08 | Gửi kiểm tra công việc | Làm xong thì bấm "Gửi kiểm tra" để quản trị viên duyệt, kèm file báo cáo nếu có. Chỉ gửi được việc của mình. Không tự đánh dấu hoàn thành được |

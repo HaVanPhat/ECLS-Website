@@ -14,6 +14,7 @@ public enum ProductSaveResult
     ProductNotFound,
     VariantNotFound,
     CategoryNotFound,
+    ProductInOrder,
     DuplicateVariantName,
     StaleData,
     ImageTooLarge,
@@ -191,9 +192,45 @@ public class ProductManagementService
         return await TrySaveAsync();
     }
 
+    // Ẩn hoặc hiện ngay từ danh sách, không cần gửi lại các thông tin khác của sản phẩm.
+    public async Task<ProductSaveResult> SetHiddenAsync(int id, bool isHidden)
+    {
+        var product = await _db.Products.FindAsync(id);
+        if (product == null)
+        {
+            return ProductSaveResult.ProductNotFound;
+        }
+
+        product.IsHidden = isHidden;
+        LogProductChanges(product);
+        return await TrySaveAsync();
+    }
+
+    // Xóa hẳn, chỉ được khi chưa có đơn hàng nào mua sản phẩm này, kể cả đơn đã hủy.
+    // Không tự kiểm tra trước mà để khóa ngoại của OrderItems chặn, vì khách có thể đặt hàng đúng lúc đang xóa.
+    public async Task<ProductSaveResult> DeleteAsync(int id)
+    {
+        var product = await _db.Products.Include(p => p.Variants).FirstOrDefaultAsync(p => p.Id == id);
+        if (product == null)
+        {
+            return ProductSaveResult.ProductNotFound;
+        }
+
+        // Phân loại trỏ tới sản phẩm nên phải xóa cùng. Tất cả nằm trong một lần lưu: lỗi thì không mất gì.
+        _db.ProductVariants.RemoveRange(product.Variants);
+        _db.Products.Remove(product);
+        _activityLogger.Add(ActivityAction.ProductDeleted, id, product.Name);
+        var result = await TrySaveAsync(ProductSaveResult.ProductInOrder);
+        if (result == ProductSaveResult.Success)
+        {
+            _imageStorage.Delete(product.ImageUrl);
+        }
+
+        return result;
+    }
+
     public async Task<ProductSaveResult> AddVariantAsync(int productId, SaveVariantRequest request)
     {
-        // Sản phẩm không bao giờ bị xóa hẳn, nên kiểm tra trước ở đây là đủ an toàn.
         var productName = await _db.Products
             .Where(p => p.Id == productId)
             .Select(p => p.Name)
@@ -208,7 +245,8 @@ public class ProductManagementService
         _db.ProductVariants.Add(variant);
         _activityLogger.Add(ActivityAction.VariantCreated, productId,
             $"{productName}, {variant.Name}: giá {FormatNumber(variant.Price)} đ, tồn kho {FormatNumber(variant.StockQuantity)}");
-        return await TrySaveAsync();
+        // Khóa ngoại chỉ lỗi khi người khác vừa xóa sản phẩm sau bước kiểm tra ở trên.
+        return await TrySaveAsync(ProductSaveResult.ProductNotFound);
     }
 
     public async Task<ProductSaveResult> UpdateVariantAsync(
@@ -353,7 +391,9 @@ public class ProductManagementService
 
     // Để database phát hiện lỗi, vì nếu tự kiểm tra trước thì vẫn có thể lọt
     // khi hai người cùng bấm lưu một lúc.
-    private async Task<ProductSaveResult> TrySaveAsync()
+    // foreignKeyError là kết quả khi vi phạm khóa ngoại, vì mỗi thao tác vướng một bảng khác nhau.
+    private async Task<ProductSaveResult> TrySaveAsync(
+        ProductSaveResult foreignKeyError = ProductSaveResult.CategoryNotFound)
     {
         try
         {
@@ -370,10 +410,10 @@ public class ProductManagementService
         {
             return ProductSaveResult.DuplicateVariantName;
         }
-        // 547: vi phạm khóa ngoại, tức là danh mục không tồn tại.
+        // 547: vi phạm khóa ngoại, ví dụ danh mục không tồn tại.
         catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 })
         {
-            return ProductSaveResult.CategoryNotFound;
+            return foreignKeyError;
         }
     }
 }

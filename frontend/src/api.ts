@@ -282,7 +282,8 @@ export function getAdminProducts(filter: AdminProductFilter, page: number): Prom
   if (filter.minPrice) params.set('minPrice', filter.minPrice)
   if (filter.maxPrice) params.set('maxPrice', filter.maxPrice)
   if (filter.stock) params.set('stock', filter.stock)
-  if (filter.isHidden) params.set('isHidden', filter.isHidden)
+  // 'all' là xem cả hai loại, nên không gửi điều kiện này.
+  if (filter.isHidden !== 'all') params.set('isHidden', filter.isHidden)
   if (filter.search) params.set('search', filter.search)
 
   return getJson(`/api/admin/products?${params}`)
@@ -300,6 +301,15 @@ export function createProduct(
 
 export function updateProduct(id: number, request: SaveProductRequest & { isHidden: boolean }): Promise<null> {
   return sendJson('PUT', `/api/admin/products/${id}`, request)
+}
+
+export function setProductHidden(id: number, isHidden: boolean): Promise<null> {
+  return postJson(`/api/admin/products/${id}/${isHidden ? 'hide' : 'show'}`, {})
+}
+
+// Backend từ chối khi sản phẩm đã có trong đơn hàng.
+export function deleteProduct(id: number): Promise<null> {
+  return sendRequest(`/api/admin/products/${id}`, 'Không xóa được sản phẩm.', { method: 'DELETE' })
 }
 
 export function addVariant(productId: number, request: SaveVariantRequest): Promise<null> {

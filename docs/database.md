@@ -102,7 +102,7 @@ Thông tin chung của sản phẩm. Giá và tồn kho nằm ở bảng `Produc
 | CreatedAt | datetime2 | Không | |
 
 - **Một ảnh cho mỗi sản phẩm** là lựa chọn hiện tại. Sau này cần nhiều ảnh thì thêm bảng `ProductImages`.
-- **Ẩn thay vì xóa**, vì sản phẩm có thể đã nằm trong đơn hàng cũ.
+- **Sản phẩm đã có trong đơn hàng thì chỉ ẩn được**, kể cả đơn đã hủy, để đơn cũ không mất thông tin. Khóa ngoại của `OrderItems` sẽ chặn lại. Chưa có trong đơn nào thì xóa hẳn được, các phân loại và ảnh bị xóa theo.
 - **Không xóa được danh mục còn sản phẩm.** Khóa ngoại sẽ chặn lại.
 
 ### ProductVariants
@@ -500,6 +500,7 @@ Khi xóa dữ liệu:
 | Nhóm chat | Thành viên và tin nhắn bị xóa theo |
 | Danh mục còn sản phẩm | Bị chặn |
 | Sản phẩm hoặc phân loại đã có trong đơn | Bị chặn, chỉ ẩn được |
+| Sản phẩm chưa có trong đơn nào | Phân loại và ảnh bị xóa theo |
 | Địa chỉ trong sổ | Xóa hẳn, đơn cũ không bị ảnh hưởng |
 | Tài khoản, đơn hàng, nhật ký hoạt động | Không có chức năng xóa |
 

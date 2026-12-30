@@ -10,6 +10,8 @@ type ActivityRowProps = {
 
 // Đơn hàng và sản phẩm có trang riêng nên bấm vào xem được. Các hành động khác trả về null.
 function getTargetUrl({ action, targetId }: Activity) {
+  // Sản phẩm đã xóa thì không còn trang để xem.
+  if (action === 'ProductDeleted') return null
   if (action.startsWith('Order')) return `/admin/orders/${targetId}`
   if (action.startsWith('Product') || action.startsWith('Variant')) return `/admin/products/${targetId}`
   return null

@@ -64,6 +64,31 @@ public class AdminProductsController : ControllerBase
         return result == ProductSaveResult.Success ? NoContent() : ToProblem(result);
     }
 
+    [HttpPost("{id:int}/hide")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Hide(int id)
+    {
+        var result = await _productManagementService.SetHiddenAsync(id, true);
+        return result == ProductSaveResult.Success ? NoContent() : ToProblem(result);
+    }
+
+    [HttpPost("{id:int}/show")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Show(int id)
+    {
+        var result = await _productManagementService.SetHiddenAsync(id, false);
+        return result == ProductSaveResult.Success ? NoContent() : ToProblem(result);
+    }
+
+    // Sản phẩm đã có trong đơn hàng thì trả 409, chỉ ẩn được.
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var result = await _productManagementService.DeleteAsync(id);
+        return result == ProductSaveResult.Success ? NoContent() : ToProblem(result);
+    }
+
     [HttpPost("{id:int}/variants")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> AddVariant(int id, SaveVariantRequest request)
@@ -104,6 +129,9 @@ public class AdminProductsController : ControllerBase
                 statusCode: StatusCodes.Status409Conflict),
             ProductSaveResult.CategoryNotFound => Problem(
                 detail: "Danh mục không tồn tại.", statusCode: StatusCodes.Status400BadRequest),
+            ProductSaveResult.ProductInOrder => Problem(
+                detail: "Sản phẩm đã có trong đơn hàng nên không xóa được, chỉ ẩn được.",
+                statusCode: StatusCodes.Status409Conflict),
             ProductSaveResult.DuplicateVariantName => Problem(
                 detail: "Sản phẩm có hai phân loại trùng tên.", statusCode: StatusCodes.Status409Conflict),
             ProductSaveResult.ImageTooLarge => Problem(
