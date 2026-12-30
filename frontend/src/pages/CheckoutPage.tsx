@@ -149,7 +149,7 @@ export default function CheckoutPage() {
   return (
     <>
       <title>Đặt hàng | ECLS</title>
-      <PageBanner title="Đặt hàng" icon="orders" />
+      <PageBanner title="Đặt hàng" icon="orders" image="dat-hang" />
 
       <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
         <FormProvider {...form}>

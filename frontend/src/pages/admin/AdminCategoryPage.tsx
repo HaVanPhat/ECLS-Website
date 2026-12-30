@@ -31,6 +31,7 @@ export default function AdminCategoryPage() {
       <AdminPageHeader
         title="Danh mục"
         icon="tags"
+        image="danh-muc"
         action={
           editing !== 'new' && (
             <button type="button" onClick={openNewForm} className="btn-light px-6 py-2.5">

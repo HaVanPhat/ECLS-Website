@@ -38,7 +38,7 @@ export default function AdminAccountDetailPage({ section }: AdminAccountDetailPa
         {section === 'info' ? (
           <h1 className="sr-only">Trang cá nhân</h1>
         ) : (
-          <PageBanner title={`Cài đặt tài khoản ${account?.fullName ?? ''}`} icon="settings" />
+          <PageBanner title={`Cài đặt tài khoản ${account?.fullName ?? ''}`} icon="settings" image="cai-dat" />
         )}
       </div>
 

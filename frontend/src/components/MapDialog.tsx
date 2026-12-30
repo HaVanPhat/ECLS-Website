@@ -31,7 +31,7 @@ export default function MapDialog({ ref, isOpen, draft, onPinChange, onConfirm, 
       ref={ref}
       onClose={onClose}
       aria-labelledby="map-dialog-title"
-      className="m-auto w-[calc(100%-1rem)] max-w-5xl rounded-md bg-white p-4 text-gray-900 backdrop:bg-black/50"
+      className="m-auto w-[calc(100%-1rem)] max-w-5xl rounded-xl bg-white p-4 text-gray-900 backdrop:bg-black/50"
     >
       {/* Chỉ vẽ bản đồ khi cửa sổ đã mở, vì Leaflet cần biết kích thước khung. */}
       {isOpen && (

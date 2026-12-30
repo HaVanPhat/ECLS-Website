@@ -61,6 +61,7 @@ export default function AdminTaskPage() {
       <AdminPageHeader
         title="Công việc"
         icon="check"
+        image="cong-viec"
         action={
           isAdmin &&
           editing !== 'new' && (

@@ -2,14 +2,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { deleteAddress, setDefaultAddress } from '../api.ts'
 import type { Address } from '../types.ts'
+import Icon from './Icon.tsx'
 
 type AddressItemProps = {
   address: Address
   onEdit: () => void
 }
 
-const buttonClass =
-  'btn-secondary px-3 py-2'
+const buttonClass = 'btn-secondary px-4 py-2'
 
 export default function AddressItem({ address, onEdit }: AddressItemProps) {
   const queryClient = useQueryClient()
@@ -25,8 +25,11 @@ export default function AddressItem({ address, onEdit }: AddressItemProps) {
   const error = setDefault.error ?? remove.error
 
   return (
-    <li className="rounded-xl bg-white p-4 shadow-sm">
-      <p className="font-semibold">
+    // flex-col và mt-auto bên dưới giữ hàng nút của hai thẻ cạnh nhau thẳng hàng.
+    <li
+      className={`flex flex-col rounded-xl border bg-white p-4 shadow-sm md:p-5 ${address.isDefault ? 'border-brand-vivid' : 'border-transparent'}`}
+    >
+      <p className="font-semibold wrap-anywhere">
         {address.receiverName}
         {address.isDefault && (
           <span className="ml-2 rounded-full bg-brand-light px-3 py-1 text-sm font-medium text-brand-dark">
@@ -34,9 +37,14 @@ export default function AddressItem({ address, onEdit }: AddressItemProps) {
           </span>
         )}
       </p>
-      <p>{address.receiverPhone}</p>
-      <p className="break-words">{address.receiverAddress}</p>
-      {address.addressDetail && <p className="break-words text-gray-600">Ghi chú: {address.addressDetail}</p>}
+      <p className="text-gray-600">{address.receiverPhone}</p>
+      <div className="mt-2 flex gap-2">
+        <Icon name="pin" className="size-6 text-brand-vivid" />
+        <div className="min-w-0 wrap-anywhere">
+          <p>{address.receiverAddress}</p>
+          {address.addressDetail && <p className="text-sm text-gray-600">Ghi chú: {address.addressDetail}</p>}
+        </div>
+      </div>
 
       {error && (
         <p role="alert" className="mt-2 text-red-700">
@@ -44,7 +52,7 @@ export default function AddressItem({ address, onEdit }: AddressItemProps) {
         </p>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4 text-sm">
         {isConfirming ? (
           <>
             <span>Xóa địa chỉ này?</span>

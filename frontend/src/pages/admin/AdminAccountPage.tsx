@@ -67,6 +67,7 @@ export default function AdminAccountPage() {
       <AdminPageHeader
         title="Tài khoản"
         icon="accounts"
+        image="tai-khoan"
         action={
           canManage &&
           !isAdding && (

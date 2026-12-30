@@ -47,7 +47,7 @@ export default function ProfilePage({ section }: ProfilePageProps) {
       {section === 'info' ? (
         <h1 className="sr-only">Trang cá nhân</h1>
       ) : (
-        <PageBanner title="Cài đặt tài khoản" icon="settings" />
+        <PageBanner title="Cài đặt tài khoản" icon="settings" image="cai-dat" />
       )}
 
       {profileQuery.isPending && <p>Đang tải thông tin tài khoản...</p>}

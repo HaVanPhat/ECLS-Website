@@ -1,3 +1,4 @@
+import type { BannerName } from './components/BannerImage.tsx'
 import type { IconName } from './components/Icon.tsx'
 import type { Category } from './types.ts'
 
@@ -17,6 +18,21 @@ export function getCategoryIcon(name: string): IconName {
   const lowerName = name.toLowerCase()
   // Không khớp chữ nào thì dùng hình gói hàng.
   return iconRules.find((rule) => lowerName.includes(rule.keyword))?.icon ?? 'package'
+}
+
+// Ảnh ở dải tiêu đề khi khách mở một danh mục, cũng tìm theo chữ trong tên.
+const bannerRules: { keyword: string; image: BannerName }[] = [
+  { keyword: 'bánh', image: 'banh-keo' },
+  { keyword: 'đồ uống', image: 'do-uong' },
+  { keyword: 'gia vị', image: 'gia-vi' },
+  { keyword: 'thủ công', image: 'thu-cong' },
+  { keyword: 'đóng gói', image: 'dong-goi' },
+]
+
+export function getCategoryBanner(name: string): BannerName {
+  const lowerName = name.toLowerCase()
+  // Danh mục chưa có ảnh riêng thì dùng ảnh chung của trang sản phẩm.
+  return bannerRules.find((rule) => lowerName.includes(rule.keyword))?.image ?? 'san-pham'
 }
 
 // Bỏ đuôi "(mẫu)" cho menu gọn. Tên sản phẩm vẫn giữ đuôi này để khách biết là hàng mẫu.
