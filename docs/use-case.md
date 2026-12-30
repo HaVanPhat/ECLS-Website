@@ -1,6 +1,6 @@
 # Danh sách use case
 
-> Trạng thái: bản 26, cập nhật 30/12/2026: thêm chi tiết chat riêng, kênh Thông báo và nhóm chat (NV09 đến NV12, QT05). Bản 25, 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
+> Trạng thái: bản 27, cập nhật 30/12/2026: thêm chi tiết chatbot gợi ý sản phẩm và câu hỏi thường gặp, đơn hàng không gửi cho AI (KH10, KH11, KH12, H16), chatbot tra cứu tài liệu và chính sách trên web (KH17). Bản 26, 30/12/2026: thêm chi tiết chat riêng, kênh Thông báo và nhóm chat (NV09 đến NV12, QT05). Bản 25, 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
 
 **Use case** là một việc mà người dùng làm được trên hệ thống để đạt một mục đích, ví dụ "Đặt hàng". Nó mô tả người dùng làm gì, chưa nói tới code hay bảng dữ liệu.
 
@@ -34,6 +34,7 @@ Quản trị viên làm được mọi việc của Nhân viên. Mục 3 áp d�
 | KH14 | Chọn vị trí trên bản đồ | Có | Mở cửa sổ bản đồ, ghim hoặc lấy vị trí hiện tại, bấm OK thì địa chỉ tự điền |
 | KH15 | Xem và sửa trang cá nhân | Có | Menu có hai mục. "Thông tin" để xem. "Cài đặt" để đổi ảnh đại diện, họ tên, giới thiệu (bio) và mật khẩu. Không đổi được email vì đó là tên đăng nhập. Nhân viên và Quản trị viên cũng dùng chức năng này |
 | KH16 | Xem trang cá nhân của khách khác | Có | Thấy ảnh đại diện, họ tên, giới thiệu và ngày tham gia. Chỉ thấy sản phẩm đã mua khi chủ trang bật trong Cài đặt |
+| KH17 | Hỏi chatbot về tài liệu và chính sách | Không | Trả lời theo tài liệu công khai trên web, kèm tên tài liệu nguồn |
 
 Chatbot không đặt hàng và không thêm sản phẩm vào giỏ.
 
@@ -124,6 +125,35 @@ Cần có QT02 vì nhân viên không thể tự đăng ký.
 
 **Trường hợp khác:** người khác vừa đổi trạng thái đơn thì báo tải lại trang.
 
+### KH10, KH11. Hỏi chatbot về sản phẩm và câu hỏi thường gặp
+
+**Điều kiện:** không cần đăng nhập.
+
+**Các bước:**
+1. Khách gõ câu hỏi, tối đa 500 ký tự, hoặc bấm một câu hỏi thường gặp có sẵn.
+2. Hỏi về sản phẩm thì backend tìm trong database rồi đưa kết quả cho AI viết câu trả lời, tối đa 5 sản phẩm.
+3. Chatbot trả lời, kèm các sản phẩm tìm được. Khách bấm vào sản phẩm để xem và mua.
+
+**Trường hợp khác:**
+- Không có dữ liệu: chatbot nói là không biết, không tự nghĩ ra.
+- Model AI chính quá tải hoặc hết lượt thì tự chuyển sang model dự phòng. Cả hai đều lỗi: báo trợ lý đang tạm nghỉ. Câu hỏi thường gặp bấm sẵn vẫn dùng được.
+- Hỏi quá 10 câu một phút: báo chờ rồi hỏi tiếp.
+
+Câu hỏi thường gặp nằm trong file `Data/Faqs.json`, sửa file rồi chạy lại API. Cuộc trò chuyện không lưu vào database.
+
+### KH17. Hỏi chatbot về tài liệu và chính sách
+
+**Điều kiện:** không cần đăng nhập.
+
+**Các bước:**
+1. Khách hỏi về chính sách, hướng dẫn mua hàng hoặc thông tin website.
+2. AI chọn tài liệu phù hợp trong danh sách, backend đưa nội dung tài liệu đó cho AI.
+3. Chatbot trả lời theo tài liệu, kèm tên tài liệu nguồn để khách mở ra đọc.
+
+**Trường hợp khác:** tài liệu không ghi thì chatbot nói website chưa có quy định, không tự đặt ra chính sách.
+
+Tài liệu là các file trong `Data/Documents`, thêm hoặc sửa file rồi chạy lại API. Trang web và chatbot đọc chung nguồn này. Chỉ để tài liệu công khai ở đây, không để file công việc của nhân viên.
+
 ### KH12. Tra cứu đơn hàng qua chatbot
 
 **Điều kiện:** đã đăng nhập.
@@ -131,13 +161,13 @@ Cần có QT02 vì nhân viên không thể tự đăng ký.
 **Các bước:**
 1. Khách hỏi về đơn hàng, có thể kèm mã đơn.
 2. Backend tìm trong các đơn của chính khách đó.
-3. Chatbot trả lời trạng thái và tổng tiền của đơn.
+3. Chatbot trả lời trạng thái và tổng tiền của đơn. Không nói mã đơn thì hiện 3 đơn gần nhất.
 
 **Trường hợp khác:**
 - Chưa đăng nhập: mời khách đăng nhập.
 - Không tìm thấy, hoặc là đơn của người khác: trả lời "không tìm thấy đơn".
 
-Tên, số điện thoại và địa chỉ của khách không được gửi cho dịch vụ AI.
+Backend không gửi thông tin đơn, tên, số điện thoại hay địa chỉ trong tài khoản cho dịch vụ AI. Số điện thoại và email khách tự gõ vào khung chat được che đi. Tên và địa chỉ tự gõ thì không che được, nên khung chat phải nhắc khách đừng nhập.
 
 ### KH14. Chọn vị trí trên bản đồ
 
@@ -262,6 +292,7 @@ Nhóm phải có ít nhất một người khác ngoài người tạo. Mọi th
 | H13 | Nhân viên có tự đánh dấu việc đã hoàn thành được không? | Không. Nhân viên gửi kiểm tra, quản trị viên duyệt hoặc trả lại | Đã chốt |
 | H14 | Nhân viên có xem được file công việc của nhau không? | Có, mọi nhân viên đọc và tải được | Đã chốt |
 | H15 | Nhân viên có tự chuyển việc về "Chưa xem" được không? | Có, với việc của mình chưa gửi kiểm tra. Khi đó số thông báo tăng lại | Đã chốt |
+| H16 | Chatbot dùng dịch vụ AI nào? | Gemini Flash, gói miễn phí. Google được dùng nội dung gửi qua gói này để cải thiện sản phẩm | Đã chốt |
 
 ## 8. Không làm trong bản thực tập
 

@@ -107,6 +107,8 @@ public class AuthorizationTests : IClassFixture<ApiFactory>
     [Theory]
     [InlineData("/api/categories")]
     [InlineData("/api/products")]
+    [InlineData("/api/chatbot/faqs")]
+    [InlineData("/api/documents")]
     public async Task PublicEndpoint_WithoutLogin_IsAllowed(string url)
     {
         Assert.Equal(HttpStatusCode.OK, await SendAsync(_factory.CreateClient(), "GET", url));

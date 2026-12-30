@@ -12,6 +12,9 @@ public class ProductService
     // AI là không phân biệt dấu. Kiểu này cũng coi đ và d là một.
     private const string SearchCollation = "Latin1_General_100_CI_AI";
 
+    // Đủ để khách chọn mà khung chat không quá dài.
+    private const int MaxChatbotProducts = 5;
+
     private readonly AppDbContext _db;
 
     public ProductService(AppDbContext db)
@@ -98,6 +101,79 @@ public class ProductService
                     .ToList()
             })
             .FirstOrDefaultAsync();
+    }
+
+    // Tìm cho chatbot: tìm cả trong mô tả và lọc theo giá, vì khách thường hỏi "quà dưới 200 nghìn".
+    // Card dùng để hiện trên web. ForAi là phần gửi cho AI, chỉ có thông tin ai cũng xem được.
+    public async Task<List<(ProductListItemDto Card, object ForAi)>> SearchForChatbotAsync(
+        string? keyword, string? category, decimal? maxPrice)
+    {
+        var products = VisibleProducts();
+
+        if (!string.IsNullOrWhiteSpace(keyword))
+        {
+            var word = keyword.Trim();
+            products = products.Where(p =>
+                EF.Functions.Collate(p.Name, SearchCollation).Contains(word)
+                || EF.Functions.Collate(p.Description!, SearchCollation).Contains(word)
+                || EF.Functions.Collate(p.Category.Name, SearchCollation).Contains(word));
+        }
+
+        if (!string.IsNullOrWhiteSpace(category))
+        {
+            var name = category.Trim();
+            products = products.Where(p => EF.Functions.Collate(p.Category.Name, SearchCollation).Contains(name));
+        }
+
+        if (maxPrice != null)
+        {
+            products = products.Where(p => p.Variants.Any(v => !v.IsHidden && v.Price <= maxPrice));
+        }
+
+        var found = await products
+            // Còn hàng lên trước, rồi tới hàng mới.
+            .OrderByDescending(p => p.Variants.Any(v => !v.IsHidden && v.StockQuantity > 0))
+            .ThenByDescending(p => p.Id)
+            .Take(MaxChatbotProducts)
+            .Select(p => new
+            {
+                p.Id,
+                p.Name,
+                p.Description,
+                p.ProducerName,
+                p.Unit,
+                p.ImageUrl,
+                Category = p.Category.Name,
+                Variants = p.Variants
+                    .Where(v => !v.IsHidden)
+                    .OrderBy(v => v.Price)
+                    .Select(v => new { v.Name, v.Price, v.StockQuantity })
+                    .ToList()
+            })
+            .ToListAsync();
+
+        return found.Select(p => (
+            new ProductListItemDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                ProducerName = p.ProducerName,
+                Unit = p.Unit,
+                ImageUrl = p.ImageUrl,
+                MinPrice = p.Variants.Min(v => v.Price),
+                MaxPrice = p.Variants.Max(v => v.Price),
+                InStock = p.Variants.Any(v => v.StockQuantity > 0)
+            },
+            (object)new
+            {
+                p.Name,
+                p.Category,
+                p.ProducerName,
+                p.Unit,
+                // Mô tả dài thì cắt bớt, để mỗi lượt hỏi không tốn quá nhiều dung lượng miễn phí.
+                Description = p.Description?.Length > 300 ? p.Description[..300] : p.Description,
+                p.Variants
+            })).ToList();
     }
 
     // Quy tắc "khách được thấy" đặt một chỗ để danh sách và chi tiết luôn giống nhau.

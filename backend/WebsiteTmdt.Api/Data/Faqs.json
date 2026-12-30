@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Làm sao để đặt hàng?",
+    "answer": "Bạn mở sản phẩm, chọn phân loại và số lượng rồi bấm thêm vào giỏ hàng. Sau đó mở giỏ hàng, chọn địa chỉ nhận hàng và bấm \"Đặt hàng\"."
+  },
+  {
+    "question": "Có cần tài khoản để mua hàng không?",
+    "answer": "Bạn xem hàng và thêm vào giỏ mà không cần tài khoản. Khi đặt hàng thì cần đăng nhập, bằng email hoặc tài khoản Google."
+  },
+  {
+    "question": "Có những cách thanh toán nào?",
+    "answer": "Hiện chỉ có thanh toán khi nhận hàng (COD). Website không nhận chuyển khoản hay thẻ."
+  },
+  {
+    "question": "Phí giao hàng là bao nhiêu?",
+    "answer": "Hiện website chưa tính phí giao hàng, bạn chỉ trả tiền hàng."
+  },
+  {
+    "question": "Bao lâu thì nhận được hàng?",
+    "answer": "Đây là bản demo nên chưa có thời gian giao cụ thể. Bạn xem đơn đang ở bước nào trong mục \"Đơn hàng\"."
+  },
+  {
+    "question": "Xem đơn hàng của tôi ở đâu?",
+    "answer": "Sau khi đăng nhập, bạn bấm vào tên mình ở góc trên rồi chọn \"Đơn hàng\"."
+  },
+  {
+    "question": "Tôi muốn hủy đơn thì làm thế nào?",
+    "answer": "Bạn mở chi tiết đơn và bấm \"Hủy đơn\". Bạn tự hủy được khi đơn chưa chuyển sang \"Đang giao\"."
+  },
+  {
+    "question": "Đặt xong rồi có đổi địa chỉ được không?",
+    "answer": "Đơn đã đặt thì không sửa địa chỉ được. Nếu đơn chưa \"Đang giao\", bạn hủy đơn rồi đặt lại với địa chỉ mới."
+  },
+  {
+    "question": "Có được đổi trả hàng không?",
+    "answer": "Bản demo chưa có chính sách đổi trả."
+  },
+  {
+    "question": "Đơn đặt trên website có được giao thật không?",
+    "answer": "Không. Đây là bản demo, không nhận đơn thật, và sản phẩm trên web là hàng mẫu."
+  }
+]

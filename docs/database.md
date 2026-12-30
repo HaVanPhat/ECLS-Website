@@ -519,7 +519,7 @@ Khi xóa dữ liệu:
 | KH08, KH12 | `Orders`, `OrderItems`, lọc theo `CustomerId` |
 | KH09, NV03 | `Orders.Status`, `Orders.CancelReason`, `OrderStatusHistories`; cộng lại tồn kho theo `OrderItems` |
 | KH10 | `Products`, `ProductVariants`, `Categories`. Không lưu lịch sử chatbot |
-| KH11 | Không cần bảng, dùng một file trong backend |
+| KH11, KH17 | Không cần bảng, đọc file trong backend: `Data/Faqs.json` và `Data/Documents` |
 | NV01, NV02 | `Orders`, `OrderItems`, `OrderStatusHistories` |
 | NV04, NV05, NV06 | `Categories`, `Products`, `ProductVariants` |
 | NV07, NV08 | `WorkTasks`, mặc định lọc theo `AssigneeId` |
