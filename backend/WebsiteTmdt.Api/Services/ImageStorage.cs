@@ -46,6 +46,13 @@ public abstract class ImageStorage
         return $"{_baseUrl}/{fileName}";
     }
 
+    // Chép một ảnh có sẵn trong dự án (ảnh hàng mẫu) vào kho ảnh, giữ nguyên tên file.
+    // Chỉ dùng cho file của mình. Ảnh người dùng tải lên phải qua SaveAsync để được kiểm tra.
+    public void Import(string sourcePath)
+    {
+        File.Copy(sourcePath, Path.Combine(_folder, Path.GetFileName(sourcePath)), overwrite: true);
+    }
+
     // Bỏ qua ảnh không do class này lưu, ví dụ đường dẫn tới trang web khác.
     public void Delete(string? imageUrl)
     {
