@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { roleLabels } from '../accountLabels.ts'
 import type { AccountRole } from '../types.ts'
 import Avatar from './Avatar.tsx'
+import BannerImage from './BannerImage.tsx'
 
 type ProfileInfoProps = {
   fullName: string
@@ -20,9 +21,8 @@ type ProfileInfoProps = {
 export default function ProfileInfo({ fullName, email, role, avatarUrl, bio, joinedDate, children }: ProfileInfoProps) {
   return (
     <div className="overflow-hidden rounded-xl bg-white shadow-sm">
-      <div className="relative flex flex-wrap items-center gap-5 p-5 text-white md:p-7">
-        <img src="/banners/ke-hang.jpg" alt="" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-linear-to-r from-brand via-brand/90 to-brand/40" />
+      <div className="relative flex flex-wrap items-center gap-5 overflow-hidden bg-linear-to-r from-brand to-brand-vivid p-5 text-white md:p-7">
+        <BannerImage name="tai-khoan" />
         <div className="relative rounded-full ring-4 ring-white/80">
           <Avatar avatarUrl={avatarUrl} fullName={fullName} />
         </div>

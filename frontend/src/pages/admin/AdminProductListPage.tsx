@@ -35,6 +35,7 @@ export default function AdminProductListPage() {
       <AdminPageHeader
         title="Sản phẩm"
         icon="package"
+        image="san-pham"
         action={
           <Link to="/admin/products/new" className="btn-light inline-block px-6 py-2.5">
             Thêm sản phẩm

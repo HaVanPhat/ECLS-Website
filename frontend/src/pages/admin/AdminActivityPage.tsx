@@ -45,7 +45,7 @@ export default function AdminActivityPage() {
   return (
     <>
       <title>Lịch sử hoạt động | ECLS</title>
-      <AdminPageHeader title="Lịch sử hoạt động" icon="history" />
+      <AdminPageHeader title="Lịch sử hoạt động" icon="history" image="lich-su" />
 
       <DateRangeFilter from={filter.from} to={filter.to} />
       <AdminFilter selects={filterSelects} searchLabel="Tìm người dùng theo email hoặc họ tên" />

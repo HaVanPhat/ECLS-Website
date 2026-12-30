@@ -18,7 +18,7 @@ export default function CartPage() {
   return (
     <>
       <title>Giỏ hàng | ECLS</title>
-      <PageBanner title="Giỏ hàng" icon="cart" />
+      <PageBanner title="Giỏ hàng" icon="cart" image="gio-hang" />
 
       {lines.length === 0 && <EmptyCart />}
       {isPending && <p>Đang tải giỏ hàng...</p>}

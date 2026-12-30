@@ -27,6 +27,7 @@ export default function AdminRevenuePage() {
       <AdminPageHeader
         title="Doanh thu"
         icon="revenue"
+        image="doanh-thu"
         description="Tiền hàng của các đơn đã hoàn thành, tính theo ngày hoàn thành đơn."
       />
       <DateRangeFilter from={from} to={to} />

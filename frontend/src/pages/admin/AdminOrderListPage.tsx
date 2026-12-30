@@ -29,7 +29,7 @@ export default function AdminOrderListPage() {
   return (
     <>
       <title>Quản lý đơn hàng | ECLS</title>
-      <AdminPageHeader title="Đơn hàng" icon="orders" />
+      <AdminPageHeader title="Đơn hàng" icon="orders" image="don-hang" />
       <AdminFilter
         selects={[
           { name: 'status', label: 'Lọc theo trạng thái', allLabel: 'Mọi trạng thái', options: statusOptions },

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useSearchParams } from 'react-router'
 import { getCategories, getProducts } from '../api.ts'
-import { getShortName } from '../categoryDisplay.ts'
+import { getCategoryBanner, getShortName } from '../categoryDisplay.ts'
 import CategoryNav from '../components/CategoryNav.tsx'
 import PageBanner from '../components/PageBanner.tsx'
 import Pagination from '../components/Pagination.tsx'
@@ -41,6 +41,7 @@ export default function ProductListPage() {
         <div>
           <PageBanner
             title={title}
+            image={category ? getCategoryBanner(category.name) : 'san-pham'}
             description={productsQuery.data && `${productsQuery.data.totalItems} sản phẩm`}
           />
           {productsQuery.isPending && <p>Đang tải sản phẩm...</p>}

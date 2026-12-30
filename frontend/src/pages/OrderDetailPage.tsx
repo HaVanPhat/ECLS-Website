@@ -3,7 +3,10 @@ import { Link, Navigate, useParams } from 'react-router'
 import { getOrder } from '../api.ts'
 import { useAuthStore } from '../authStore.ts'
 import CancelOrderForm from '../components/CancelOrderForm.tsx'
-import OrderStatusBadge from '../components/OrderStatusBadge.tsx'
+import Icon from '../components/Icon.tsx'
+import OrderProgress from '../components/OrderProgress.tsx'
+import PageBanner from '../components/PageBanner.tsx'
+import ProductImage from '../components/ProductImage.tsx'
 import { formatDateTime, formatPrice } from '../format.ts'
 
 export default function OrderDetailPage() {
@@ -42,43 +45,64 @@ export default function OrderDetailPage() {
     <>
       <title>{`Đơn #${order.id} | ECLS`}</title>
       {backLink}
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold">Đơn #{order.id}</h1>
-        <OrderStatusBadge status={order.status} />
+      <div className="mt-3">
+        <PageBanner
+          title={`Đơn #${order.id}`}
+          description={`Đặt lúc ${formatDateTime(order.createdAt)}`}
+          icon="orders"
+          image="don-hang"
+        />
       </div>
-      <p className="mb-4 text-gray-600">Đặt lúc {formatDateTime(order.createdAt)}</p>
-      {order.cancelReason && <p className="mb-4 wrap-anywhere">Lý do hủy: {order.cancelReason}</p>}
+      <OrderProgress status={order.status} cancelReason={order.cancelReason} />
 
-      <div className="mb-6 grid items-start gap-6 md:grid-cols-2">
+      <div className="mb-4 grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
         <section className="rounded-xl bg-white p-4 shadow-sm md:p-6">
-          <h2 className="mb-3 text-lg font-semibold">Sản phẩm đã đặt</h2>
+          <h2 className="mb-3 text-lg font-bold">Sản phẩm đã đặt</h2>
           <ul className="space-y-3">
             {order.items.map((item) => (
-              <li key={item.productVariantId} className="flex justify-between gap-4">
-                <div>
-                  <p>{item.productName}</p>
+              <li key={item.productVariantId} className="flex items-center gap-3">
+                <div className="w-16 shrink-0 text-center text-xs">
+                  <ProductImage imageUrl={item.imageUrl} name={item.productName} />
+                </div>
+                <div className="min-w-0 flex-1 wrap-anywhere">
+                  <Link to={`/products/${item.productId}`} className="font-medium hover:underline">
+                    {item.productName}
+                  </Link>
                   <p className="text-sm text-gray-600">
                     {item.variantName}, {formatPrice(item.unitPrice)} x {item.quantity}
                   </p>
                 </div>
-                <p className="whitespace-nowrap">{formatPrice(item.lineTotal)}</p>
+                <p className="font-medium whitespace-nowrap">{formatPrice(item.lineTotal)}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-4 flex justify-between border-t border-gray-200 pt-4 text-lg font-semibold">
+          <p className="mt-4 flex items-baseline justify-between border-t border-gray-200 pt-4 font-semibold">
             <span>Tổng tiền</span>
-            <span className="text-brand-dark">{formatPrice(order.totalAmount)}</span>
+            <span className="text-2xl font-bold text-brand-vivid">{formatPrice(order.totalAmount)}</span>
           </p>
         </section>
 
-        <section className="space-y-1 rounded-xl bg-white p-4 wrap-anywhere shadow-sm md:p-6">
-          <h2 className="mb-3 text-lg font-semibold">Thông tin nhận hàng</h2>
-          <p>Người nhận: {order.receiverName}</p>
-          <p>Số điện thoại: {order.receiverPhone}</p>
-          <p>Địa chỉ: {order.receiverAddress}</p>
-          {order.addressDetail && <p>Ghi chú địa chỉ: {order.addressDetail}</p>}
-          {order.note && <p>Ghi chú đơn hàng: {order.note}</p>}
-          <p>Thanh toán bằng tiền mặt khi nhận hàng (COD).</p>
+        <section className="space-y-4 rounded-xl bg-white p-4 wrap-anywhere shadow-sm md:p-6">
+          <h2 className="text-lg font-bold">Thông tin nhận hàng</h2>
+          <div className="flex gap-3">
+            <Icon name="user" className="size-6 text-brand-vivid" />
+            <div>
+              <p className="font-medium">{order.receiverName}</p>
+              <p>{order.receiverPhone}</p>
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Icon name="pin" className="size-6 text-brand-vivid" />
+            <div>
+              <p>{order.receiverAddress}</p>
+              {order.addressDetail && <p className="text-sm text-gray-600">Ghi chú: {order.addressDetail}</p>}
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Icon name="banknote" className="size-6 text-brand-vivid" />
+            <p>Tiền mặt khi nhận hàng (COD)</p>
+          </div>
+          {order.note && <p className="border-t border-gray-200 pt-4">Ghi chú đơn hàng: {order.note}</p>}
         </section>
       </div>
 
