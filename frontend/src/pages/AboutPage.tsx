@@ -6,6 +6,14 @@ export default function AboutPage() {
       <title>Giới thiệu | ECLS</title>
       <h1 className="mb-4 text-2xl font-bold">Giới thiệu</h1>
       <div className="space-y-6 rounded-lg bg-white p-4 shadow-sm md:p-6">
+        {/* Logo đầy đủ, để ở cỡ lớn thì mới đọc được chữ quanh viền. */}
+        <img
+          src="/logo-day-du.svg"
+          alt="Logo ECLS, Trung tâm Hỗ trợ Thương mại điện tử và Logistics"
+          width={1255}
+          height={1222}
+          className="mx-auto h-auto w-64 md:w-72"
+        />
         <section>
           <h2 className="mb-2 text-lg font-semibold">Về website</h2>
           <p className="max-w-prose">

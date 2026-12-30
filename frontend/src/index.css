@@ -9,7 +9,7 @@
 /* Màu lấy theo logo. Khai báo ở đây rồi dùng thành class, ví dụ bg-brand, text-brand-dark. */
 @theme {
   --font-sans: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
-  --color-brand: #00469f;
+  --color-brand: #0043a6;
   --color-brand-dark: #00357a;
   --color-brand-light: #eff4fb;
 }
