@@ -48,6 +48,20 @@ public class ChatService
             .ToList();
     }
 
+    // Trả null khi không phải thành viên.
+    public Task<ConversationDto?> GetConversationAsync(int conversationId, int userId, bool isAdmin)
+    {
+        return SelectConversations(
+                MyMemberships(userId).Where(m => m.ConversationId == conversationId), userId, isAdmin)
+            .SingleOrDefaultAsync();
+    }
+
+    // Tất cả đều là nhân viên không bị khóa. Danh sách truyền vào không được có số trùng.
+    public async Task<bool> AreActiveStaffAsync(List<int> userIds)
+    {
+        return await ActiveStaff().CountAsync(u => userIds.Contains(u.Id)) == userIds.Count;
+    }
+
     // Tổng số tin chưa đọc, để hiện trên menu.
     public async Task<int> CountUnreadAsync(int userId)
     {
@@ -117,10 +131,7 @@ public class ChatService
             }
         }
 
-        var dto = await SelectConversations(
-                MyMemberships(userId).Where(m => m.ConversationId == id), userId, isAdmin)
-            .SingleAsync();
-        return (ChatResult.Success, dto);
+        return (ChatResult.Success, await GetConversationAsync(id.Value, userId, isAdmin));
     }
 
     // Trả null khi không phải thành viên.
@@ -156,9 +167,7 @@ public class ChatService
     public async Task<(ChatResult Result, MessageDto? Message)> SendAsync(
         int conversationId, int userId, bool isAdmin, string content)
     {
-        var conversation = await SelectConversations(
-                MyMemberships(userId).Where(m => m.ConversationId == conversationId), userId, isAdmin)
-            .SingleOrDefaultAsync();
+        var conversation = await GetConversationAsync(conversationId, userId, isAdmin);
         if (conversation == null)
         {
             return (ChatResult.NotFound, null);
@@ -181,11 +190,7 @@ public class ChatService
         await _db.SaveChangesAsync();
 
         // Báo cho cả người gửi, để tab hoặc máy khác của họ cũng cập nhật.
-        var memberIds = await _db.ConversationMembers
-            .Where(m => m.ConversationId == conversationId)
-            .Select(m => m.UserId)
-            .ToListAsync();
-        await NotifyAsync(conversationId, memberIds);
+        await NotifyMembersAsync(conversationId);
 
         var dto = await _db.Messages.Where(m => m.Id == message.Id).Select(ToMessageDto).SingleAsync();
         return (ChatResult.Success, dto);
@@ -269,7 +274,8 @@ public class ChatService
                 CanSend = x.Conversation.Type == ConversationType.Announcement ? isAdmin
                     : x.Conversation.Type == ConversationType.Direct
                         ? x.Other != null && activeStaffIds.Contains(x.Other.Id)
-                    : true
+                    : true,
+                IsGroupCreator = x.Conversation.Type == ConversationType.Group && x.Conversation.CreatedById == userId
             });
     }
 
@@ -284,10 +290,19 @@ public class ChatService
         return _db.Users.Where(u => staffIds.Contains(u.Id) && u.LockoutEnd != AppUser.LockedForever);
     }
 
+    public async Task NotifyMembersAsync(int conversationId)
+    {
+        var memberIds = await _db.ConversationMembers
+            .Where(m => m.ConversationId == conversationId)
+            .Select(m => m.UserId)
+            .ToListAsync();
+        await NotifyAsync(conversationId, memberIds);
+    }
+
     // Chỉ gửi Id cuộc trò chuyện, không gửi nội dung tin. Trình duyệt nhận được thì gọi lại API,
     // và API luôn kiểm tra vé, vai trò, thành viên. Nhờ vậy người vừa bị khóa mà còn giữ kết nối
     // cũng không đọc được tin mới.
-    private Task NotifyAsync(int conversationId, IEnumerable<int> userIds)
+    public Task NotifyAsync(int conversationId, IEnumerable<int> userIds)
     {
         return _hub.Clients
             .Users(userIds.Select(id => id.ToString()))

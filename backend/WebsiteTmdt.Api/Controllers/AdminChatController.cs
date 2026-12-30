@@ -7,7 +7,7 @@ using WebsiteTmdt.Api.Services;
 
 namespace WebsiteTmdt.Api.Controllers;
 
-// Chat nội bộ: chat riêng và kênh Thông báo. Khách không gọi được.
+// Chat nội bộ: xem, mở chat riêng, gửi và đọc tin của cả ba loại chat. Khách không gọi được.
 [Authorize(Roles = AppRoles.Staff)]
 [ApiController]
 [Route("api/admin/chat")]
@@ -48,7 +48,7 @@ public class AdminChatController : ControllerBase
     {
         var (result, conversation) =
             await _chatService.OpenDirectAsync(CurrentUserId, request.UserId!.Value, IsAdmin);
-        return result == ChatResult.Success ? conversation! : ToProblem(result);
+        return result == ChatResult.Success ? conversation! : this.ToChatProblem(result);
     }
 
     // Ví dụ /api/admin/chat/conversations/3/messages?beforeId=120
@@ -56,14 +56,14 @@ public class AdminChatController : ControllerBase
     public async Task<ActionResult<MessageListDto>> GetMessages(int id, [FromQuery] MessageQuery query)
     {
         var messages = await _chatService.GetMessagesAsync(id, CurrentUserId, query);
-        return messages == null ? ToProblem(ChatResult.NotFound) : messages;
+        return messages == null ? this.ToChatProblem(ChatResult.NotFound) : messages;
     }
 
     [HttpPost("conversations/{id:int}/messages")]
     public async Task<ActionResult<MessageDto>> Send(int id, SendMessageRequest request)
     {
         var (result, message) = await _chatService.SendAsync(id, CurrentUserId, IsAdmin, request.Content);
-        return result == ChatResult.Success ? message! : ToProblem(result);
+        return result == ChatResult.Success ? message! : this.ToChatProblem(result);
     }
 
     [HttpPost("conversations/{id:int}/read")]
@@ -71,26 +71,6 @@ public class AdminChatController : ControllerBase
     public async Task<IActionResult> MarkRead(int id, MarkReadRequest request)
     {
         var result = await _chatService.MarkReadAsync(id, CurrentUserId, request.MessageId!.Value);
-        return result == ChatResult.Success ? NoContent() : ToProblem(result);
-    }
-
-    private ObjectResult ToProblem(ChatResult result)
-    {
-        return result switch
-        {
-            ChatResult.NotFound => Problem(
-                detail: "Không tìm thấy cuộc trò chuyện hoặc tin nhắn này.",
-                statusCode: StatusCodes.Status404NotFound),
-            ChatResult.InvalidUser => Problem(
-                detail: "Chỉ chat riêng được với nhân viên khác không bị khóa. Hãy chọn người khác.",
-                statusCode: StatusCodes.Status400BadRequest),
-            ChatResult.AdminOnly => Problem(
-                detail: "Chỉ quản trị viên gửi được tin vào kênh Thông báo.",
-                statusCode: StatusCodes.Status403Forbidden),
-            ChatResult.OtherUserInactive => Problem(
-                detail: "Người này đang bị khóa hoặc không còn là nhân viên nên không nhận được tin.",
-                statusCode: StatusCodes.Status409Conflict),
-            _ => throw new ArgumentOutOfRangeException(nameof(result), result, "Chưa có câu báo cho kết quả này.")
-        };
+        return result == ChatResult.Success ? NoContent() : this.ToChatProblem(result);
     }
 }

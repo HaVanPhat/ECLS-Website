@@ -100,6 +100,7 @@ builder.Services.AddScoped<RevenueService>();
 builder.Services.AddScoped<AccountManagementService>();
 builder.Services.AddScoped<WorkTaskService>();
 builder.Services.AddScoped<ChatService>();
+builder.Services.AddScoped<ChatGroupService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<ActivityService>();
