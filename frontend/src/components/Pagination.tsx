@@ -17,7 +17,7 @@ export default function Pagination({ page, totalPages }: PaginationProps) {
     return `?${params}`
   }
 
-  const linkClass = 'rounded-md border border-brand bg-white px-4 py-2 text-brand-dark hover:bg-brand-light'
+  const linkClass = 'rounded-full border border-brand bg-white px-4 py-2 text-brand-dark hover:bg-brand-light'
 
   return (
     <nav aria-label="Chuyển trang" className="mt-6 flex items-center justify-center gap-4">

@@ -43,7 +43,7 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <Link to="/" className="inline-block text-brand-dark underline">
+        <Link to="/products" className="inline-block text-brand-dark underline">
           Xem sản phẩm
         </Link>
       </div>

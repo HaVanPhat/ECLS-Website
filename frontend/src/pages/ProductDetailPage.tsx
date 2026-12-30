@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { getProduct } from '../api.ts'
 import { useIsStaff } from '../authStore.ts'
 import { useCartItems, useCartStore } from '../cartStore.ts'
+import { categoryUrl } from '../categoryDisplay.ts'
 import ProductImage from '../components/ProductImage.tsx'
 import QuantityInput from '../components/QuantityInput.tsx'
 import { formatPrice } from '../format.ts'
@@ -28,7 +29,7 @@ export default function ProductDetailPage() {
         <p role="alert" className="mb-4 text-red-700">
           {productQuery.error.message}
         </p>
-        <Link to="/" className="text-brand-dark underline">
+        <Link to="/products" className="text-brand-dark underline">
           Về trang sản phẩm
         </Link>
       </>
@@ -65,7 +66,7 @@ export default function ProductDetailPage() {
         <ProductImage imageUrl={product.imageUrl} name={product.name} />
 
         <div>
-          <Link to={`/?categoryId=${product.categoryId}`} className="text-sm text-brand-dark underline">
+          <Link to={categoryUrl(product.categoryId)} className="text-sm text-brand-dark underline">
             {product.categoryName}
           </Link>
           <h1 className="mt-1 text-2xl font-bold">{product.name}</h1>

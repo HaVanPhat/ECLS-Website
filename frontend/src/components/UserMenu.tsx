@@ -69,7 +69,7 @@ export default function UserMenu({ user }: UserMenuProps) {
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex cursor-pointer items-center gap-2 rounded-md border border-brand px-3 py-2 text-brand-dark hover:bg-brand-light"
+        className="flex cursor-pointer items-center gap-2 rounded-full px-3 py-2.5 hover:bg-white/15"
       >
         {/* Tên dài được cắt bớt, tên đầy đủ nằm trong menu. */}
         <span className="max-w-32 truncate font-medium">{user.fullName}</span>
@@ -79,7 +79,7 @@ export default function UserMenu({ user }: UserMenuProps) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-10 mt-2 w-64 overflow-hidden rounded-md border border-gray-200 bg-white text-base whitespace-normal shadow-lg">
+        <div className="absolute right-0 z-30 mt-2 w-64 overflow-hidden rounded-xl border border-gray-200 bg-white text-base text-gray-900 whitespace-normal shadow-lg">
           <div className="border-b border-gray-200 px-4 py-3 wrap-anywhere">
             <p className="font-semibold">{user.fullName}</p>
             <p className="text-sm text-gray-600">{user.email}</p>

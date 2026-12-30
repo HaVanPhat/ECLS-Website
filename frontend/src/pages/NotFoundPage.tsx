@@ -6,7 +6,7 @@ export default function NotFoundPage() {
       <title>Không tìm thấy trang | ECLS</title>
       <h1 className="mb-4 text-2xl font-bold">Không tìm thấy trang</h1>
       <Link to="/" className="text-brand-dark underline">
-        Về trang sản phẩm
+        Về trang chủ
       </Link>
     </>
   )

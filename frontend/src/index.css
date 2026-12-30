@@ -12,6 +12,17 @@
   --color-brand: #0043a6;
   --color-brand-dark: #00357a;
   --color-brand-light: #eff4fb;
+  /* Xanh tươi cho nút và biểu tượng, xanh đậm cho nền khối, đỏ để nhấn (tab đang chọn, tiêu đề khối). */
+  --color-brand-vivid: #1667e0;
+  --color-brand-navy: #062c7e;
+  --color-accent: #d3202b;
+  --color-page: #eaf0fb;
+}
+
+/* Nút chính dạng viên thuốc. Gom vào một class để đổi một chỗ là mọi nút đổi theo.
+   Khoảng đệm và cỡ chữ thì ghi thêm ở từng nút, ví dụ "btn-primary px-6 py-2". */
+@utility btn-primary {
+  @apply inline-block cursor-pointer rounded-full bg-linear-to-r from-brand-vivid to-brand text-center font-semibold text-white transition hover:brightness-110;
 }
 
 /* Luôn chừa chỗ cho thanh cuộn. Nếu không, chuyển từ trang ngắn sang trang dài
@@ -21,5 +32,5 @@ html {
 }
 
 body {
-  @apply bg-brand-light text-gray-900;
+  @apply bg-page text-gray-900;
 }

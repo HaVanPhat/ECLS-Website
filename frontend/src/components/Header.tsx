@@ -3,11 +3,12 @@ import { useAuthStore, useIsStaff } from '../authStore.ts'
 import { useCartItems } from '../cartStore.ts'
 import { useUnseenTaskCount } from '../useUnseenTaskCount.ts'
 import HeaderToggle from './HeaderToggle.tsx'
+import Icon from './Icon.tsx'
 import MainNav from './MainNav.tsx'
 import SearchBox from './SearchBox.tsx'
 import UserMenu from './UserMenu.tsx'
 
-// Header chung của mọi trang, kể cả trang quản trị. Chỉ menu ở thanh xanh bên dưới là khác nhau.
+// Header chung của mọi trang, kể cả trang quản trị. Chỉ thanh menu bên dưới là khác nhau.
 export default function Header() {
   const session = useAuthStore((state) => state.session)
   const isStaff = useIsStaff()
@@ -23,56 +24,64 @@ export default function Header() {
 
   return (
     <header>
-      <div className="bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-3 px-4 py-3 md:gap-4">
-          <Link to="/">
-            {/* width, height cho trình duyệt biết tỉ lệ logo, để giữ sẵn chỗ khi ảnh chưa tải xong. */}
-            <img
-              src="/logo-ngang.svg"
-              alt="ECLS, về trang chủ"
-              width={1184}
-              height={192}
-              className="h-12 w-auto md:h-14"
-            />
-          </Link>
-
-          {/* Trên điện thoại, ô tìm kiếm xuống dòng riêng cho đủ rộng. */}
-          <div className="order-last w-full md:order-none md:w-auto md:min-w-48 md:flex-1">
-            <SearchBox />
-          </div>
-
-          <div className="ml-auto flex flex-wrap items-center justify-end gap-2 text-sm whitespace-nowrap md:text-base">
-            {isStaff ? (
-              <HeaderToggle to="/admin" unseenCount={unseenCount}>
-                Quản trị
-              </HeaderToggle>
-            ) : (
-              <HeaderToggle to="/cart">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5">
-                  <path
-                    d="M2 3h3l2.5 12h11L21 7H6M9 20h.01M17 20h.01"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                Giỏ hàng{cartCount > 0 && ` (${cartCount})`}
-              </HeaderToggle>
-            )}
-            {session ? (
-              // key để đổi sang tài khoản khác thì menu bắt đầu lại ở trạng thái đóng.
-              <UserMenu key={session.user.id} user={session.user} />
-            ) : (
-              <Link
-                to="/login"
-                state={loginState}
-                className="rounded-md border border-brand bg-brand px-3 py-2 text-white hover:bg-brand-dark"
-              >
-                Đăng nhập
+      <div className="bg-linear-to-b from-[#0f56c9] to-brand text-white">
+        <div className="mx-auto max-w-6xl px-4 pt-2 pb-3">
+          <div className="flex flex-wrap justify-end gap-x-5 text-sm">
+            <p className="mr-auto">Bản demo, không nhận đơn thật</p>
+            {!isStaff && (
+              <Link to="/orders" className="hidden hover:underline sm:inline">
+                Theo dõi đơn hàng
               </Link>
             )}
+            <Link to="/about" className="hover:underline">
+              Giới thiệu
+            </Link>
+          </div>
+
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-3 md:gap-x-6">
+            <Link to="/">
+              {/* width, height cho trình duyệt biết tỉ lệ logo, để giữ sẵn chỗ khi ảnh chưa tải xong. */}
+              <img
+                src="/logo-ngang-trang.svg"
+                alt="ECLS, về trang chủ"
+                width={1184}
+                height={192}
+                className="h-9 w-auto sm:h-12"
+              />
+            </Link>
+
+            {/* Trên điện thoại, ô tìm kiếm xuống dòng riêng cho đủ rộng. */}
+            <div className="order-last w-full md:order-none md:w-auto md:min-w-48 md:flex-1">
+              <SearchBox />
+            </div>
+
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-2 text-sm whitespace-nowrap md:text-base">
+              {isStaff ? (
+                <HeaderToggle to="/admin" unseenCount={unseenCount}>
+                  Quản trị
+                </HeaderToggle>
+              ) : (
+                <HeaderToggle to="/cart">
+                  <Icon name="cart" className="size-5" />
+                  {/* Điện thoại hẹp nên chỉ hiện biểu tượng, chữ vẫn còn cho trình đọc màn hình. */}
+                  <span className="sr-only sm:not-sr-only">Giỏ hàng</span>
+                  {cartCount > 0 && ` (${cartCount})`}
+                </HeaderToggle>
+              )}
+              {session ? (
+                // key để đổi sang tài khoản khác thì menu bắt đầu lại ở trạng thái đóng.
+                <UserMenu key={session.user.id} user={session.user} />
+              ) : (
+                <Link
+                  to="/login"
+                  state={loginState}
+                  className="flex items-center gap-2 rounded-full px-3 py-2.5 font-semibold hover:bg-white/15"
+                >
+                  <Icon name="user" className="size-5" />
+                  <span className="sr-only sm:not-sr-only">Đăng nhập</span>
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </div>
