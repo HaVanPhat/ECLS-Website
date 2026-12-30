@@ -7,6 +7,7 @@ import { useIsAdmin } from '../../authStore.ts'
 import AccountRow from '../../components/admin/AccountRow.tsx'
 import AdminFilter from '../../components/admin/AdminFilter.tsx'
 import AdminPageHeader from '../../components/admin/AdminPageHeader.tsx'
+import DateRangeFilter from '../../components/admin/DateRangeFilter.tsx'
 import StaffForm from '../../components/admin/StaffForm.tsx'
 import Pagination from '../../components/Pagination.tsx'
 
@@ -32,9 +33,13 @@ export default function AdminAccountPage() {
   // Nhân viên chỉ xem. Ẩn nút cho gọn, còn chặn thật là ở backend.
   const canManage = useIsAdmin()
   const [searchParams] = useSearchParams()
-  const role = searchParams.get('role') ?? ''
-  const status = searchParams.get('status') ?? ''
-  const search = searchParams.get('search') ?? ''
+  const filter = {
+    role: searchParams.get('role') ?? '',
+    status: searchParams.get('status') ?? '',
+    from: searchParams.get('from') ?? '',
+    to: searchParams.get('to') ?? '',
+    search: searchParams.get('search') ?? '',
+  }
   const page = Math.max(1, Math.floor(Number(searchParams.get('page'))) || 1)
 
   const [isAdding, setIsAdding] = useState(false)
@@ -42,8 +47,8 @@ export default function AdminAccountPage() {
   const [notice, setNotice] = useState<string | null>(null)
 
   const accountsQuery = useQuery({
-    queryKey: ['admin-accounts', role, status, search, page],
-    queryFn: () => getAccounts(role, status, search, page),
+    queryKey: ['admin-accounts', filter, page],
+    queryFn: () => getAccounts(filter, page),
   })
 
   function openForm() {
@@ -78,6 +83,7 @@ export default function AdminAccountPage() {
           {notice}
         </p>
       )}
+      <DateRangeFilter from={filter.from} to={filter.to} allLabel="Mọi ngày tạo" />
       <AdminFilter selects={filterSelects} searchLabel="Tìm theo email hoặc họ tên" />
 
       {accountsQuery.isPending && <p>Đang tải tài khoản...</p>}

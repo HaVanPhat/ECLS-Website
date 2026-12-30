@@ -20,7 +20,7 @@ public class AdminAccountsController : ControllerBase
         _accountManagementService = accountManagementService;
     }
 
-    // Ví dụ /api/admin/accounts?role=Customer&status=Locked&search=lan
+    // Ví dụ /api/admin/accounts?role=Customer&status=Locked&from=2026-12-01&to=2026-12-31&search=lan
     [HttpGet]
     public async Task<ActionResult<PagedResult<AccountDto>>> GetList([FromQuery] AccountQuery query)
     {

@@ -22,8 +22,10 @@ public class AdminProductsController : ControllerBase
         _productManagementService = productManagementService;
     }
 
+    // Ví dụ /api/admin/products?minPrice=50000&maxPrice=200000&stock=OutOfStock&isHidden=false
     [HttpGet]
-    public async Task<ActionResult<PagedResult<ManageProductListItemDto>>> GetList([FromQuery] ProductQuery query)
+    public async Task<ActionResult<PagedResult<ManageProductListItemDto>>> GetList(
+        [FromQuery] ManageProductQuery query)
     {
         return await _productManagementService.GetListAsync(query);
     }

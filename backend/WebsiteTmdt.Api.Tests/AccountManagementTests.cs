@@ -93,6 +93,28 @@ public class AccountManagementTests : IClassFixture<ApiFactory>
         Assert.Empty(await GetIdsAsync(admin, search + "&role=Staff&status=Locked"));
     }
 
+    // Ngày tính theo giờ Việt Nam: 17 giờ UTC ngày 9 đã là 0 giờ ngày 10 ở Việt Nam.
+    [Fact]
+    public async Task List_FiltersByCreatedDateInVietnamTime()
+    {
+        var admin = await CreateAdminAsync();
+        var name = $"Ngày {Guid.NewGuid():N}";
+        var (beforeId, _) = await AddUserAsync(name, Password, AppRoles.Customer);
+        var (startId, _) = await AddUserAsync(name, Password, AppRoles.Customer);
+        var (endId, _) = await AddUserAsync(name, Password, AppRoles.Customer);
+        var (afterId, _) = await AddUserAsync(name, Password, AppRoles.Customer);
+        await SetCreatedAtAsync(beforeId, new DateTime(2026, 1, 9, 16, 59, 59, DateTimeKind.Utc));
+        await SetCreatedAtAsync(startId, new DateTime(2026, 1, 9, 17, 0, 0, DateTimeKind.Utc));
+        await SetCreatedAtAsync(endId, new DateTime(2026, 1, 10, 16, 59, 59, DateTimeKind.Utc));
+        await SetCreatedAtAsync(afterId, new DateTime(2026, 1, 10, 17, 0, 0, DateTimeKind.Utc));
+
+        var search = $"search={Uri.EscapeDataString(name)}";
+        Assert.Equal([endId, startId], await GetIdsAsync(admin, search + "&from=2026-01-10&to=2026-01-10"));
+        // Bỏ trống một đầu vẫn lọc được.
+        Assert.Equal([afterId, endId, startId], await GetIdsAsync(admin, search + "&from=2026-01-10"));
+        Assert.Equal([endId, startId, beforeId], await GetIdsAsync(admin, search + "&to=2026-01-10"));
+    }
+
     [Fact]
     public async Task List_IsSplitIntoPages()
     {
@@ -113,6 +135,8 @@ public class AccountManagementTests : IClassFixture<ApiFactory>
     [InlineData("status=abc")]
     [InlineData("page=0")]
     [InlineData("pageSize=51")]
+    [InlineData("from=2026-01-02&to=2026-01-01")]
+    [InlineData("from=abc")]
     public async Task List_WhenQueryIsInvalid_Returns400(string query)
     {
         var admin = await CreateAdminAsync();
@@ -299,6 +323,12 @@ public class AccountManagementTests : IClassFixture<ApiFactory>
         var account = await GetAccountAsync(admin, staff.Email);
         Assert.Equal(AccountRole.Customer, account.Role);
         Assert.Equal(AccountStatus.Locked, account.Status);
+    }
+
+    private async Task SetCreatedAtAsync(int id, DateTime createdAt)
+    {
+        await using var db = _database.CreateContext();
+        await db.Users.Where(u => u.Id == id).ExecuteUpdateAsync(u => u.SetProperty(x => x.CreatedAt, createdAt));
     }
 
     private static string NewEmail() => $"{Guid.NewGuid():N}@example.com";

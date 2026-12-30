@@ -1,6 +1,6 @@
 # Danh sách use case
 
-> Trạng thái: bản 23, cập nhật 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
+> Trạng thái: bản 24, cập nhật 30/12/2026: lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
 
 **Use case** là một việc mà người dùng làm được trên hệ thống để đạt một mục đích, ví dụ "Đặt hàng". Nó mô tả người dùng làm gì, chưa nói tới code hay bảng dữ liệu.
 
@@ -44,8 +44,8 @@ Chatbot không đặt hàng và không thêm sản phẩm vào giỏ.
 | NV01 | Xem và tìm đơn hàng | Xem mọi đơn, lọc theo trạng thái, xem chi tiết và lịch sử đổi trạng thái |
 | NV02 | Cập nhật trạng thái đơn | Chuyển đơn sang bước tiếp theo, xem mục 5 |
 | NV03 | Hủy đơn hàng | Hủy được tới trước khi đơn "Hoàn thành", ví dụ khách không nhận hàng. Bắt buộc nhập lý do. Tồn kho được cộng lại |
-| NV04 | Quản lý danh mục | Thêm, sửa danh mục. Chỉ xóa được danh mục chưa có sản phẩm |
-| NV05 | Quản lý sản phẩm | Thêm, sửa thông tin, đơn vị tính, phân loại và giá; tải ảnh; ẩn hoặc hiện sản phẩm, phân loại |
+| NV04 | Quản lý danh mục | Tìm theo tên, thêm, sửa danh mục. Chỉ xóa được danh mục chưa có sản phẩm |
+| NV05 | Quản lý sản phẩm | Lọc theo danh mục, giá, tồn kho, hiển thị và tìm theo tên. Thêm, sửa thông tin, đơn vị tính, phân loại và giá; tải ảnh hoặc dán ảnh đã sao chép; ẩn hoặc hiện sản phẩm, phân loại |
 | NV06 | Cập nhật tồn kho | Sửa số lượng còn lại của từng phân loại |
 | NV07 | Xem công việc | Xem ghi chú, hạn, trạng thái, tải file giao việc và file báo cáo. Mặc định hiện việc của mình, chọn được "Việc của mọi người". Lý do trả lại chỉ người làm và Quản trị viên thấy. Nút "Quản trị" và mục "Công việc" hiện số việc chưa xem của mình, tự đánh dấu đã xem hoặc chưa xem được |
 | NV08 | Gửi kiểm tra công việc | Làm xong thì bấm "Gửi kiểm tra" để quản trị viên duyệt, kèm file báo cáo nếu có. Chỉ gửi được việc của mình. Không tự đánh dấu hoàn thành được |
@@ -53,7 +53,7 @@ Chatbot không đặt hàng và không thêm sản phẩm vào giỏ.
 | NV10 | Tạo và quản lý nhóm chat | Tạo nhóm, mời nhiều nhân viên. Người tạo được đổi tên, xóa thành viên và xóa nhóm |
 | NV11 | Chat trong nhóm | Nhắn tin, xem tin cũ trong nhóm mình tham gia, rời nhóm |
 | NV12 | Đọc thông báo | Xem kênh "Thông báo" luôn được ghim ở đầu danh sách chat |
-| NV13 | Xem danh sách tài khoản | Xem, lọc và tìm mọi tài khoản, kể cả khách. Bấm vào một tài khoản thì mở trang cá nhân của họ: nhân viên thấy mục "Thông tin", Quản trị viên có thêm mục "Cài đặt". Nhân viên chỉ xem, các thao tác ở QT02 và QT06 dành cho Quản trị viên |
+| NV13 | Xem danh sách tài khoản | Xem, lọc (vai trò, trạng thái, ngày tạo) và tìm mọi tài khoản, kể cả khách. Bấm vào một tài khoản thì mở trang cá nhân của họ: nhân viên thấy mục "Thông tin", Quản trị viên có thêm mục "Cài đặt". Nhân viên chỉ xem, các thao tác ở QT02 và QT06 dành cho Quản trị viên |
 | NV14 | Xem lịch sử hoạt động | Xem ai đã làm gì và lúc nào, mới nhất ở trên, tối đa 366 ngày mỗi lần. Lọc theo vai trò, người dùng, ngày và hành động. Gồm đăng ký, đăng nhập và các thay đổi về tài khoản, sản phẩm, danh mục, đơn hàng, công việc. Không sửa hay xóa được. Đơn hàng có đủ lịch sử từ đầu, các hành động khác chỉ có từ khi có chức năng này |
 
 ## 4. Quản trị viên

@@ -39,7 +39,7 @@ public class ProductManagementService
         _activityLogger = activityLogger;
     }
 
-    public async Task<PagedResult<ManageProductListItemDto>> GetListAsync(ProductQuery query)
+    public async Task<PagedResult<ManageProductListItemDto>> GetListAsync(ManageProductQuery query)
     {
         var products = _db.Products.AsQueryable();
 
@@ -53,6 +53,28 @@ public class ProductManagementService
             var keyword = query.Search.Trim();
             products = products.Where(p =>
                 EF.Functions.Collate(p.Name, SearchCollation).Contains(keyword));
+        }
+
+        // Khớp khi có ít nhất một phân loại nằm trong khoảng giá. Xét cả hai đầu trên cùng một phân loại,
+        // để sản phẩm chỉ có giá 50.000 và 220.000 không lọt vào khoảng 100.000 - 200.000.
+        if (query.MinPrice != null || query.MaxPrice != null)
+        {
+            products = products.Where(p => p.Variants.Any(v =>
+                (query.MinPrice == null || v.Price >= query.MinPrice)
+                && (query.MaxPrice == null || v.Price <= query.MaxPrice)));
+        }
+
+        // Tính cả phân loại đang ẩn, cho khớp với cột Tồn kho trong bảng.
+        products = query.Stock switch
+        {
+            StockStatus.InStock => products.Where(p => p.Variants.Any(v => v.StockQuantity > 0)),
+            StockStatus.OutOfStock => products.Where(p => p.Variants.All(v => v.StockQuantity == 0)),
+            _ => products
+        };
+
+        if (query.IsHidden != null)
+        {
+            products = products.Where(p => p.IsHidden == query.IsHidden);
         }
 
         var totalItems = await products.CountAsync();

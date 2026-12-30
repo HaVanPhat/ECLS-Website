@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from 'react-router'
 import { getAdminProducts, getCategories } from '../../api.ts'
 import AdminFilter from '../../components/admin/AdminFilter.tsx'
 import AdminPageHeader from '../../components/admin/AdminPageHeader.tsx'
+import PriceRangeFilter from '../../components/admin/PriceRangeFilter.tsx'
 import Pagination from '../../components/Pagination.tsx'
 import ProductImage from '../../components/ProductImage.tsx'
 import { formatPriceRange } from '../../format.ts'
@@ -11,14 +12,20 @@ export default function AdminProductListPage() {
   // Có tên khi vừa lưu xong một sản phẩm rồi được chuyển về đây.
   const savedName: string | undefined = useLocation().state?.savedName
   const [searchParams] = useSearchParams()
-  const categoryId = searchParams.get('categoryId') ?? ''
-  const search = searchParams.get('search') ?? ''
+  const filter = {
+    categoryId: searchParams.get('categoryId') ?? '',
+    minPrice: searchParams.get('minPrice') ?? '',
+    maxPrice: searchParams.get('maxPrice') ?? '',
+    stock: searchParams.get('stock') ?? '',
+    isHidden: searchParams.get('isHidden') ?? '',
+    search: searchParams.get('search') ?? '',
+  }
   const page = Math.max(1, Math.floor(Number(searchParams.get('page'))) || 1)
 
   const categoriesQuery = useQuery({ queryKey: ['categories'], queryFn: getCategories })
   const productsQuery = useQuery({
-    queryKey: ['admin-products', categoryId, search, page],
-    queryFn: () => getAdminProducts(categoryId, search, page),
+    queryKey: ['admin-products', filter, page],
+    queryFn: () => getAdminProducts(filter, page),
   })
 
   return (
@@ -48,9 +55,28 @@ export default function AdminProductListPage() {
               label: category.name,
             })),
           },
+          {
+            name: 'stock',
+            label: 'Lọc theo tồn kho',
+            allLabel: 'Mọi tồn kho',
+            options: [
+              { value: 'InStock', label: 'Còn hàng' },
+              { value: 'OutOfStock', label: 'Hết hàng' },
+            ],
+          },
+          {
+            name: 'isHidden',
+            label: 'Lọc theo hiển thị',
+            allLabel: 'Mọi hiển thị',
+            options: [
+              { value: 'false', label: 'Đang bán' },
+              { value: 'true', label: 'Đang ẩn' },
+            ],
+          },
         ]}
         searchLabel="Tìm theo tên sản phẩm"
       />
+      <PriceRangeFilter minPrice={filter.minPrice} maxPrice={filter.maxPrice} />
 
       {productsQuery.isPending && <p>Đang tải sản phẩm...</p>}
       {productsQuery.isError && (
