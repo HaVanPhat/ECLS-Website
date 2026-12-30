@@ -1,11 +1,13 @@
 using System.Security.Claims;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using WebsiteTmdt.Api.Controllers;
 using WebsiteTmdt.Api.Data;
 using WebsiteTmdt.Api.Hubs;
 using WebsiteTmdt.Api.Models;
@@ -123,6 +125,37 @@ builder.Services.AddHttpClient<GeocodingService>(client =>
 builder.Services.AddSignalR();
 builder.Services.AddSingleton<IUserIdProvider, UserIdProvider>();
 
+// Chatbot. Khóa Gemini lấy từ user-secrets, chưa cài thì API vẫn chạy và chatbot báo đang nghỉ.
+builder.Services.AddSingleton<FaqStore>();
+builder.Services.AddSingleton<DocumentStore>();
+builder.Services.AddScoped<ChatbotService>();
+builder.Services.AddHttpClient<IAiClient, GeminiClient>(client =>
+{
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
+    // Mỗi model chờ tối đa chừng này, quá thì chuyển sang model dự phòng.
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
+
+// Ai cũng hỏi chatbot được, nên giới hạn số lượt mỗi phút để một người không dùng hết gói miễn phí.
+// Đã đăng nhập thì đếm theo tài khoản, chưa thì đếm theo địa chỉ mạng.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = async (context, cancellationToken) =>
+        await Results.Problem(
+                detail: "Bạn hỏi hơi nhanh, hãy chờ một phút rồi hỏi tiếp nhé.",
+                statusCode: StatusCodes.Status429TooManyRequests)
+            .ExecuteAsync(context.HttpContext);
+    options.AddPolicy(ChatbotController.RateLimitPolicy, context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            context.User.FindFirstValue("sub") ?? $"ip:{context.Connection.RemoteIpAddress}",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = builder.Configuration.GetValue<int>("Chatbot:RequestsPerMinute"),
+                Window = TimeSpan.FromMinutes(1)
+            }));
+});
+
 // Trả trạng thái đơn bằng chữ ("Pending") thay vì số, để frontend dễ đọc.
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -192,6 +225,8 @@ app.UseStaticFiles(new StaticFileOptions
 // Phải theo thứ tự này: biết là ai trước, rồi mới xét được quyền.
 app.UseAuthentication();
 app.UseAuthorization();
+// Đặt sau UseAuthentication để biết ai đang hỏi mà đếm.
+app.UseRateLimiter();
 
 app.MapControllers();
 // Vé hết hạn thì đóng kết nối luôn, giống như API trả 401.
