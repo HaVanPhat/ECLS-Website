@@ -23,6 +23,7 @@ public enum ActivityAction
     ProductHidden,
     ProductShown,
     ProductImageChanged,
+    ProductDeleted,
     VariantCreated,
     VariantUpdated,
 

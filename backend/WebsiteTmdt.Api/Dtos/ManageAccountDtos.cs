@@ -10,10 +10,18 @@ public enum AccountStatus
 }
 
 // Điều kiện lọc của trang tài khoản. Điều kiện nào để trống thì không lọc theo điều kiện đó.
-public class AccountQuery
+public class AccountQuery : IValidatableObject
 {
     public AccountRole? Role { get; set; }
     public AccountStatus? Status { get; set; }
+
+    // Ngày tạo tài khoản, tính cả ngày đầu và ngày cuối, theo giờ Việt Nam. Được bỏ trống một đầu.
+    // Không dùng chung DateRangeQuery vì bên đó bắt buộc chọn ngày.
+    [Range(typeof(DateOnly), "2000-01-01", "2100-12-31", ErrorMessage = "Ngày bắt đầu không hợp lệ.")]
+    public DateOnly? From { get; set; }
+
+    [Range(typeof(DateOnly), "2000-01-01", "2100-12-31", ErrorMessage = "Ngày kết thúc không hợp lệ.")]
+    public DateOnly? To { get; set; }
 
     // Tìm theo email hoặc họ tên.
     [MaxLength(100, ErrorMessage = "Từ khóa tối đa 100 ký tự.")]
@@ -24,6 +32,14 @@ public class AccountQuery
 
     [Range(1, 50, ErrorMessage = "Mỗi trang chỉ được từ 1 đến 50 tài khoản.")]
     public int PageSize { get; set; } = 20;
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (From > To)
+        {
+            yield return new ValidationResult("Ngày bắt đầu phải trước hoặc trùng ngày kết thúc.", [nameof(From)]);
+        }
+    }
 }
 
 public class AccountDto

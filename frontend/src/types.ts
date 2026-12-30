@@ -290,6 +290,7 @@ export type ActivityAction =
   | 'ProductHidden'
   | 'ProductShown'
   | 'ProductImageChanged'
+  | 'ProductDeleted'
   | 'VariantCreated'
   | 'VariantUpdated'
   | 'CategoryCreated'

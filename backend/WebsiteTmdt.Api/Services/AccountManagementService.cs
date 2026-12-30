@@ -47,6 +47,20 @@ public class AccountManagementService
             _ => users
         };
 
+        // Database lưu giờ UTC, nên đổi ngày Việt Nam ra giờ UTC trước khi so sánh.
+        if (query.From != null)
+        {
+            var start = VietnamTime.StartOfDayUtc(query.From.Value);
+            users = users.Where(u => u.CreatedAt >= start);
+        }
+
+        if (query.To != null)
+        {
+            // Lấy hết ngày cuối, tức là tới trước 0 giờ ngày hôm sau.
+            var end = VietnamTime.StartOfDayUtc(query.To.Value.AddDays(1));
+            users = users.Where(u => u.CreatedAt < end);
+        }
+
         if (!string.IsNullOrWhiteSpace(query.Search))
         {
             var keyword = query.Search.Trim();

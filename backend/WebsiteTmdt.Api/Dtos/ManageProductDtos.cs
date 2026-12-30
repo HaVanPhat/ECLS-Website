@@ -2,6 +2,36 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WebsiteTmdt.Api.Dtos;
 
+public enum StockStatus
+{
+    InStock,
+    OutOfStock
+}
+
+// Điều kiện lọc của trang quản lý sản phẩm: giống bản cho khách, thêm giá, tồn kho và hiển thị.
+// Điều kiện nào để trống thì không lọc theo điều kiện đó.
+public class ManageProductQuery : ProductQuery, IValidatableObject
+{
+    [Range(0, 1_000_000_000, ErrorMessage = "Giá phải từ 0 đến 1 tỷ đồng.")]
+    public decimal? MinPrice { get; set; }
+
+    [Range(0, 1_000_000_000, ErrorMessage = "Giá phải từ 0 đến 1 tỷ đồng.")]
+    public decimal? MaxPrice { get; set; }
+
+    public StockStatus? Stock { get; set; }
+
+    // true là chỉ hàng đang ẩn, false là chỉ hàng đang bán.
+    public bool? IsHidden { get; set; }
+
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (MinPrice > MaxPrice)
+        {
+            yield return new ValidationResult("Giá từ không được lớn hơn giá đến.", [nameof(MinPrice)]);
+        }
+    }
+}
+
 // Một dòng trong bảng sản phẩm của trang quản trị. Khác bản cho khách ở chỗ có cả hàng đã ẩn.
 public class ManageProductListItemDto
 {

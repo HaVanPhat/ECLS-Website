@@ -1,24 +1,32 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { getAdminProducts, getCategories } from '../../api.ts'
 import AdminFilter from '../../components/admin/AdminFilter.tsx'
 import AdminPageHeader from '../../components/admin/AdminPageHeader.tsx'
+import PriceRangeFilter from '../../components/admin/PriceRangeFilter.tsx'
+import ProductRow from '../../components/admin/ProductRow.tsx'
 import Pagination from '../../components/Pagination.tsx'
-import ProductImage from '../../components/ProductImage.tsx'
-import { formatPriceRange } from '../../format.ts'
 
 export default function AdminProductListPage() {
-  // Có tên khi vừa lưu xong một sản phẩm rồi được chuyển về đây.
-  const savedName: string | undefined = useLocation().state?.savedName
+  // Câu báo sau khi làm xong một việc. Có sẵn khi vừa lưu hoặc xóa ở trang sửa sản phẩm rồi được chuyển về đây.
+  const [notice, setNotice] = useState<string | undefined>(useLocation().state?.notice)
   const [searchParams] = useSearchParams()
-  const categoryId = searchParams.get('categoryId') ?? ''
-  const search = searchParams.get('search') ?? ''
+  const filter = {
+    categoryId: searchParams.get('categoryId') ?? '',
+    minPrice: searchParams.get('minPrice') ?? '',
+    maxPrice: searchParams.get('maxPrice') ?? '',
+    stock: searchParams.get('stock') ?? '',
+    // Mới mở trang thì chỉ xem hàng đang bán.
+    isHidden: searchParams.get('isHidden') ?? 'false',
+    search: searchParams.get('search') ?? '',
+  }
   const page = Math.max(1, Math.floor(Number(searchParams.get('page'))) || 1)
 
   const categoriesQuery = useQuery({ queryKey: ['categories'], queryFn: getCategories })
   const productsQuery = useQuery({
-    queryKey: ['admin-products', categoryId, search, page],
-    queryFn: () => getAdminProducts(categoryId, search, page),
+    queryKey: ['admin-products', filter, page],
+    queryFn: () => getAdminProducts(filter, page),
   })
 
   return (
@@ -32,9 +40,9 @@ export default function AdminProductListPage() {
           Thêm sản phẩm
         </Link>
       </AdminPageHeader>
-      {savedName && (
+      {notice && (
         <p role="status" className="mb-4 wrap-anywhere">
-          Đã lưu "{savedName}".
+          {notice}
         </p>
       )}
       <AdminFilter
@@ -48,9 +56,29 @@ export default function AdminProductListPage() {
               label: category.name,
             })),
           },
+          {
+            name: 'stock',
+            label: 'Lọc theo tồn kho',
+            allLabel: 'Mọi tồn kho',
+            options: [
+              { value: 'InStock', label: 'Còn hàng' },
+              { value: 'OutOfStock', label: 'Hết hàng' },
+            ],
+          },
+          {
+            name: 'isHidden',
+            label: 'Lọc theo hiển thị',
+            // Lựa chọn đầu là mặc định khi trên địa chỉ chưa có gì.
+            allLabel: 'Đang bán',
+            options: [
+              { value: 'true', label: 'Đang ẩn' },
+              { value: 'all', label: 'Đang bán và đang ẩn' },
+            ],
+          },
         ]}
         searchLabel="Tìm theo tên sản phẩm"
       />
+      <PriceRangeFilter minPrice={filter.minPrice} maxPrice={filter.maxPrice} />
 
       {productsQuery.isPending && <p>Đang tải sản phẩm...</p>}
       {productsQuery.isError && (
@@ -72,38 +100,12 @@ export default function AdminProductListPage() {
                   <th className="px-4 py-3 text-right">Giá</th>
                   <th className="px-4 py-3 text-right">Tồn kho</th>
                   <th className="px-4 py-3">Hiển thị</th>
+                  <th className="px-4 py-3">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 {productsQuery.data.items.map((product) => (
-                  <tr key={product.id} className="hover:bg-brand-light">
-                    <td className="px-4 py-3">
-                      <div className="w-24 text-xs">
-                        <ProductImage imageUrl={product.imageUrl} name={product.name} />
-                      </div>
-                    </td>
-                    <td className="min-w-48 px-4 py-3">
-                      <Link
-                        to={`/admin/products/${product.id}`}
-                        className="font-semibold wrap-anywhere text-brand-dark underline"
-                      >
-                        {product.name}
-                      </Link>
-                      <p className="text-sm text-gray-600">{product.variantCount} phân loại</p>
-                    </td>
-                    <td className="px-4 py-3">{product.categoryName}</td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
-                      {formatPriceRange(product.minPrice, product.maxPrice)}
-                    </td>
-                    <td className="px-4 py-3 text-right whitespace-nowrap">
-                      {product.totalStock > 0 ? (
-                        `${product.totalStock.toLocaleString('vi-VN')} ${product.unit}`
-                      ) : (
-                        <span className="font-semibold text-red-700">Hết hàng</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 whitespace-nowrap">{product.isHidden ? 'Đang ẩn' : 'Đang bán'}</td>
-                  </tr>
+                  <ProductRow key={product.id} product={product} onDone={setNotice} />
                 ))}
               </tbody>
             </table>

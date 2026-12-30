@@ -35,8 +35,8 @@ export default function ProductInfoForm({ product }: ProductInfoFormProps) {
     }
     // Tải lại dữ liệu trước khi rời trang, để lần sau mở lại form không hiện thông tin cũ.
     await queryClient.invalidateQueries({ queryKey: ['admin-product'] })
-    // Lưu xong thì về trang danh sách, gửi kèm tên để trang đó báo đã lưu.
-    navigate('/admin/products', { state: { savedName: values.name } })
+    // Lưu xong thì về trang danh sách, gửi kèm câu báo để trang đó hiện.
+    navigate('/admin/products', { state: { notice: `Đã lưu "${values.name}".` } })
   }
 
   return (

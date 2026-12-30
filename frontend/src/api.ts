@@ -267,10 +267,24 @@ export function deleteCategory(id: number): Promise<null> {
   return sendRequest(`/api/categories/${id}`, 'Không xóa được danh mục.', { method: 'DELETE' })
 }
 
-export function getAdminProducts(categoryId: string, search: string, page: number): Promise<AdminProductPage> {
+type AdminProductFilter = {
+  categoryId: string
+  minPrice: string
+  maxPrice: string
+  stock: string
+  isHidden: string
+  search: string
+}
+
+export function getAdminProducts(filter: AdminProductFilter, page: number): Promise<AdminProductPage> {
   const params = new URLSearchParams({ page: String(page), pageSize: '20' })
-  if (categoryId) params.set('categoryId', categoryId)
-  if (search) params.set('search', search)
+  if (filter.categoryId) params.set('categoryId', filter.categoryId)
+  if (filter.minPrice) params.set('minPrice', filter.minPrice)
+  if (filter.maxPrice) params.set('maxPrice', filter.maxPrice)
+  if (filter.stock) params.set('stock', filter.stock)
+  // 'all' là xem cả hai loại, nên không gửi điều kiện này.
+  if (filter.isHidden !== 'all') params.set('isHidden', filter.isHidden)
+  if (filter.search) params.set('search', filter.search)
 
   return getJson(`/api/admin/products?${params}`)
 }
@@ -287,6 +301,15 @@ export function createProduct(
 
 export function updateProduct(id: number, request: SaveProductRequest & { isHidden: boolean }): Promise<null> {
   return sendJson('PUT', `/api/admin/products/${id}`, request)
+}
+
+export function setProductHidden(id: number, isHidden: boolean): Promise<null> {
+  return postJson(`/api/admin/products/${id}/${isHidden ? 'hide' : 'show'}`, {})
+}
+
+// Backend từ chối khi sản phẩm đã có trong đơn hàng.
+export function deleteProduct(id: number): Promise<null> {
+  return sendRequest(`/api/admin/products/${id}`, 'Không xóa được sản phẩm.', { method: 'DELETE' })
 }
 
 export function addVariant(productId: number, request: SaveVariantRequest): Promise<null> {
@@ -336,11 +359,21 @@ export function getActivities(filter: ActivityFilter, page: number): Promise<Act
   return getJson(`/api/admin/activities?${params}`)
 }
 
-export function getAccounts(role: string, status: string, search: string, page: number): Promise<AccountPage> {
+type AccountFilter = {
+  role: string
+  status: string
+  from: string
+  to: string
+  search: string
+}
+
+export function getAccounts(filter: AccountFilter, page: number): Promise<AccountPage> {
   const params = new URLSearchParams({ page: String(page) })
-  if (role) params.set('role', role)
-  if (status) params.set('status', status)
-  if (search) params.set('search', search)
+  if (filter.role) params.set('role', filter.role)
+  if (filter.status) params.set('status', filter.status)
+  if (filter.from) params.set('from', filter.from)
+  if (filter.to) params.set('to', filter.to)
+  if (filter.search) params.set('search', filter.search)
 
   return getJson(`/api/admin/accounts?${params}`)
 }

@@ -12,6 +12,7 @@ export const activityLabels: Record<ActivityAction, string> = {
   ProductHidden: 'Ẩn sản phẩm',
   ProductShown: 'Hiện sản phẩm',
   ProductImageChanged: 'Đổi ảnh sản phẩm',
+  ProductDeleted: 'Xóa sản phẩm',
   VariantCreated: 'Thêm phân loại',
   VariantUpdated: 'Sửa phân loại, giá, tồn kho',
   CategoryCreated: 'Thêm danh mục',
