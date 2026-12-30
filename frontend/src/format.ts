@@ -32,6 +32,11 @@ export function formatDateOnly(value: string) {
   return new Date(value).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
 }
 
+// Ví dụ "14:30".
+export function formatTime(value: string) {
+  return new Date(value).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+}
+
 // "2026-12-26" thành "26/12/2026". Tách chữ chứ không dùng Date, để không bị lệch ngày do múi giờ.
 export function formatDate(value: string) {
   return value.split('-').reverse().join('/')

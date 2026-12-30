@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router'
 import { useAuthStore, useIsStaff } from '../authStore.ts'
 import { useCartItems } from '../cartStore.ts'
+import { useUnreadChatCount } from '../useUnreadChatCount.ts'
 import { useUnseenTaskCount } from '../useUnseenTaskCount.ts'
 import HeaderToggle from './HeaderToggle.tsx'
 import Icon from './Icon.tsx'
@@ -14,7 +15,7 @@ export default function Header() {
   const isStaff = useIsStaff()
   // Số món khác nhau trong giỏ, không phải tổng số lượng.
   const cartCount = useCartItems().length
-  const unseenCount = useUnseenTaskCount()
+  const unseenCount = useUnseenTaskCount() + useUnreadChatCount()
   const location = useLocation()
 
   // Nhớ trang đang xem để đăng nhập xong thì quay lại đúng trang đó.

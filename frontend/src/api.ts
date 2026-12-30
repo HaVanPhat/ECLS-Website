@@ -14,12 +14,17 @@ import type {
   Category,
   ChatbotHistoryItem,
   ChatbotReply,
+  ChatContact,
+  ChatMessage,
+  ChatMessagePage,
+  Conversation,
   CreateOrderRequest,
   CreateStaffRequest,
   DocumentDetail,
   DocumentLink,
   Faq,
   GoogleSettings,
+  GroupMember,
   LoginResponse,
   MapLocation,
   OrderDetail,
@@ -481,4 +486,69 @@ export function approveWorkTask(id: number): Promise<null> {
 
 export function returnWorkTask(id: number, reason: string): Promise<null> {
   return postJson(`/api/admin/tasks/${id}/return`, { reason })
+}
+
+// Chat nội bộ, chỉ dành cho nhân viên.
+export function getConversations(): Promise<Conversation[]> {
+  return getJson('/api/admin/chat/conversations')
+}
+
+// Tổng số tin chưa đọc của mọi cuộc trò chuyện.
+export function getUnreadChatCount(): Promise<number> {
+  return getJson('/api/admin/chat/unread-count')
+}
+
+export function getChatContacts(): Promise<ChatContact[]> {
+  return getJson('/api/admin/chat/contacts')
+}
+
+// Mở chat riêng với một người. Đã có thì backend trả về cái cũ.
+export function openDirectChat(userId: number): Promise<Conversation> {
+  return postJson('/api/admin/chat/direct', { userId })
+}
+
+// Không có beforeId thì lấy các tin mới nhất, có thì lấy các tin cũ hơn tin đó.
+export function getChatMessages(conversationId: number, beforeId?: number): Promise<ChatMessagePage> {
+  const query = beforeId ? `?beforeId=${beforeId}` : ''
+  return getJson(`/api/admin/chat/conversations/${conversationId}/messages${query}`)
+}
+
+export function sendChatMessage(conversationId: number, content: string): Promise<ChatMessage> {
+  return postJson(`/api/admin/chat/conversations/${conversationId}/messages`, { content })
+}
+
+// Báo đã đọc tới tin này.
+export function markChatRead(conversationId: number, messageId: number): Promise<null> {
+  return postJson(`/api/admin/chat/conversations/${conversationId}/read`, { messageId })
+}
+
+export function createChatGroup(name: string, memberIds: number[]): Promise<Conversation> {
+  return postJson('/api/admin/chat/groups', { name, memberIds })
+}
+
+export function getGroupMembers(groupId: number): Promise<GroupMember[]> {
+  return getJson(`/api/admin/chat/groups/${groupId}/members`)
+}
+
+// Bốn việc sau chỉ người tạo nhóm làm được.
+export function renameChatGroup(groupId: number, name: string): Promise<null> {
+  return sendJson('PUT', `/api/admin/chat/groups/${groupId}`, { name })
+}
+
+export function addGroupMembers(groupId: number, userIds: number[]): Promise<null> {
+  return postJson(`/api/admin/chat/groups/${groupId}/members`, { userIds })
+}
+
+export function removeGroupMember(groupId: number, userId: number): Promise<null> {
+  return sendRequest(`/api/admin/chat/groups/${groupId}/members/${userId}`, 'Không xóa được thành viên.', {
+    method: 'DELETE',
+  })
+}
+
+export function deleteChatGroup(groupId: number): Promise<null> {
+  return sendRequest(`/api/admin/chat/groups/${groupId}`, 'Không xóa được nhóm.', { method: 'DELETE' })
+}
+
+export function leaveChatGroup(groupId: number): Promise<null> {
+  return postJson(`/api/admin/chat/groups/${groupId}/leave`, {})
 }

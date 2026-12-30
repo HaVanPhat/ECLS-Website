@@ -472,3 +472,50 @@ export type GoogleSettings = {
   // null khi backend chưa cài Client ID.
   clientId: string | null
 }
+
+// Announcement là kênh Thông báo, ai cũng đọc được nhưng chỉ quản trị viên gửi.
+export type ConversationType = 'Direct' | 'Group' | 'Announcement'
+
+export type Conversation = {
+  id: number
+  type: ConversationType
+  // Chat riêng thì là tên người kia.
+  name: string
+  // Hai mục này chỉ có ở chat riêng.
+  otherUserId: number | null
+  avatarUrl: string | null
+  // null là chưa có tin nào.
+  lastMessage: ChatMessage | null
+  unreadCount: number
+  canSend: boolean
+  isGroupCreator: boolean
+}
+
+export type ChatMessage = {
+  id: number
+  senderId: number
+  senderName: string
+  senderAvatarUrl: string | null
+  content: string
+  sentAt: string
+}
+
+// Một đoạn tin nhắn, tin cũ ở trên.
+export type ChatMessagePage = {
+  items: ChatMessage[]
+  hasOlder: boolean
+}
+
+export type ChatContact = {
+  id: number
+  fullName: string
+  email: string
+  avatarUrl: string | null
+}
+
+export type GroupMember = {
+  id: number
+  fullName: string
+  avatarUrl: string | null
+  isCreator: boolean
+}

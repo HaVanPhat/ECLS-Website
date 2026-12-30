@@ -4,7 +4,7 @@ import UnseenBadge from './UnseenBadge.tsx'
 
 type HeaderToggleProps = {
   to: string
-  // Số việc chưa xem, hiện ở góc phải của nút.
+  // Số việc chưa xem và tin chưa đọc, hiện ở góc phải của nút.
   unseenCount?: number
   children: ReactNode
 }
@@ -22,7 +22,7 @@ export default function HeaderToggle({ to, unseenCount = 0, children }: HeaderTo
       className={`relative flex items-center gap-2 rounded-full px-4 py-2.5 font-semibold ${isOpen ? 'bg-white text-brand-dark hover:bg-brand-light' : 'bg-brand-navy text-white hover:bg-brand-dark'}`}
     >
       {children}
-      <UnseenBadge count={unseenCount} className="-top-2 -right-2" />
+      <UnseenBadge count={unseenCount} label="mục chưa xem" className="-top-2 -right-2" />
     </Link>
   )
 }
