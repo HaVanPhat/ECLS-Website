@@ -32,14 +32,15 @@ export default function AdminProductListPage() {
   return (
     <>
       <title>Quản lý sản phẩm | ECLS</title>
-      <AdminPageHeader title="Sản phẩm">
-        <Link
-          to="/admin/products/new"
-          className="inline-block rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
-        >
-          Thêm sản phẩm
-        </Link>
-      </AdminPageHeader>
+      <AdminPageHeader
+        title="Sản phẩm"
+        icon="package"
+        action={
+          <Link to="/admin/products/new" className="btn-light inline-block px-6 py-2.5">
+            Thêm sản phẩm
+          </Link>
+        }
+      />
       {notice && (
         <p role="status" className="mb-4 wrap-anywhere">
           {notice}
@@ -90,9 +91,9 @@ export default function AdminProductListPage() {
 
       {productsQuery.data && productsQuery.data.items.length > 0 && (
         <>
-          <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
             <table className="w-full text-left">
-              <thead className="border-b border-gray-200 bg-gray-50 text-sm whitespace-nowrap">
+              <thead className="border-b border-blue-100 bg-blue-50 text-sm text-brand-dark whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3">Ảnh</th>
                   <th className="px-4 py-3">Sản phẩm</th>

@@ -37,7 +37,7 @@ export default function CartPage() {
         <>
           <ul className="space-y-3">
             {lines.map((line) => (
-              <li key={line.variantId} className="flex gap-4 rounded-lg bg-white p-3 shadow-sm">
+              <li key={line.variantId} className="flex gap-4 rounded-xl bg-white p-3 shadow-sm">
                 <div className="w-24 shrink-0 text-center text-sm md:w-32">
                   <ProductImage imageUrl={line.product?.imageUrl ?? null} name={line.product?.name ?? ''} />
                 </div>
@@ -96,7 +96,7 @@ export default function CartPage() {
                 </p>
                 <Link
                   to="/checkout"
-                  className="rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
+                  className="btn-primary px-6 py-2.5"
                 >
                   Đặt hàng
                 </Link>

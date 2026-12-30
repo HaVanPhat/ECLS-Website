@@ -21,7 +21,7 @@ export default function AccountSettings({ account }: AccountSettingsProps) {
   }
 
   return (
-    <section className="max-w-xl rounded-lg bg-white p-4 shadow-sm md:p-6">
+    <section className="max-w-xl rounded-xl bg-white p-4 shadow-sm md:p-6">
       <h2 className="mb-4 text-lg font-semibold">Quản lý tài khoản</h2>
       {notice && (
         <p role="status" className="mb-4 wrap-anywhere text-brand-dark">
@@ -46,7 +46,7 @@ export default function AccountSettings({ account }: AccountSettingsProps) {
                 setNotice('')
                 setConfirming(action)
               }}
-              className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand"
+              className="btn-secondary px-4 py-2"
             >
               {actionLabels[action]}
             </button>

@@ -8,7 +8,7 @@ type DeleteProductButtonProps = {
 }
 
 const buttonClass =
-  'cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60'
+  'btn-secondary px-3 py-2'
 
 // Nút xóa hẳn sản phẩm, dùng ở cả danh sách và trang sửa sản phẩm.
 export default function DeleteProductButton({ product, onDeleted }: DeleteProductButtonProps) {
@@ -33,7 +33,7 @@ export default function DeleteProductButton({ product, onDeleted }: DeleteProduc
             type="button"
             disabled={remove.isPending}
             onClick={() => remove.mutate()}
-            className="cursor-pointer rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800 disabled:cursor-default disabled:opacity-60"
+            className="btn-danger px-3 py-2"
           >
             Xác nhận xóa
           </button>

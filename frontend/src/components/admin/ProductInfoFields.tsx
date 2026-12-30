@@ -37,7 +37,7 @@ export default function ProductInfoFields() {
           id="categoryId"
           aria-invalid={errors.categoryId ? true : undefined}
           aria-describedby={errors.categoryId ? 'categoryId-error' : undefined}
-          className={`w-full rounded-md border bg-white px-3 py-2 ${errors.categoryId ? 'border-red-700' : 'border-gray-300'}`}
+          className={`w-full rounded-lg border bg-white px-3 py-2 ${errors.categoryId ? 'border-red-700' : 'border-gray-300'}`}
           {...field('categoryId', { required: 'Vui lòng chọn danh mục.' })}
         >
           <option value="">Chọn danh mục</option>
@@ -79,7 +79,7 @@ export default function ProductInfoFields() {
           rows={5}
           aria-invalid={errors.description ? true : undefined}
           aria-describedby={errors.description ? 'description-error' : undefined}
-          className={`w-full rounded-md border px-3 py-2 ${errors.description ? 'border-red-700' : 'border-gray-300'}`}
+          className={`w-full rounded-lg border px-3 py-2 ${errors.description ? 'border-red-700' : 'border-gray-300'}`}
           {...field('description', { maxLength: { value: 5000, message: 'Mô tả tối đa 5000 ký tự.' } })}
         />
         {errors.description && (

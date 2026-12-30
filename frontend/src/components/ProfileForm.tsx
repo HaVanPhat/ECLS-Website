@@ -59,7 +59,7 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
           rows={4}
           aria-invalid={errors.bio ? true : undefined}
           aria-describedby={errors.bio ? 'bio-error' : undefined}
-          className={`w-full rounded-md border px-3 py-2 ${errors.bio ? 'border-red-700' : 'border-gray-300'}`}
+          className={`w-full rounded-lg border px-3 py-2 ${errors.bio ? 'border-red-700' : 'border-gray-300'}`}
           {...field('bio', { maxLength: { value: 300, message: 'Giới thiệu tối đa 300 ký tự.' } })}
         />
         {errors.bio && (
@@ -104,7 +104,7 @@ export default function ProfileForm({ profile }: ProfileFormProps) {
       <button
         type="submit"
         disabled={save.isPending}
-        className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:opacity-60"
+        className="btn-primary px-6 py-2.5"
       >
         {save.isPending ? 'Đang lưu...' : 'Lưu thông tin'}
       </button>

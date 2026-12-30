@@ -15,9 +15,9 @@ type WorkTaskItemProps = {
 }
 
 const primaryButton =
-  'cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60'
+  'btn-primary px-4 py-2'
 const secondaryButton =
-  'cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60'
+  'btn-secondary px-4 py-2'
 
 // Một công việc trong danh sách. Nút nào hiện ra tùy theo trạng thái và người đang xem,
 // còn chặn thật là ở backend.
@@ -50,7 +50,7 @@ export default function WorkTaskItem({ task, onEdit }: WorkTaskItemProps) {
   const states = task.isUnseen && task.state !== 'Unseen' ? [task.state, 'Unseen' as const] : [task.state]
 
   return (
-    <li className="rounded-lg bg-white p-4 wrap-anywhere shadow-sm">
+    <li className="rounded-xl bg-white p-4 wrap-anywhere shadow-sm">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h2 className="text-lg font-semibold">{task.title}</h2>
         {states.map((state) => (

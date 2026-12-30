@@ -37,7 +37,7 @@ export default function AvatarForm({ profile }: AvatarFormProps) {
       <div>
         <div className="flex flex-wrap gap-3">
           {/* Ô chọn file nằm ẩn trong label, bấm vào chữ là mở được. Vẫn dùng được bằng bàn phím. */}
-          <label className="cursor-pointer rounded-md border border-brand px-4 py-2 text-brand-dark focus-within:outline-2 hover:bg-brand-light">
+          <label className="btn-secondary px-4 py-2 focus-within:outline-2">
             {save.isPending ? 'Đang lưu...' : profile.avatarUrl ? 'Đổi ảnh' : 'Chọn ảnh'}
             <input
               type="file"
@@ -52,7 +52,7 @@ export default function AvatarForm({ profile }: AvatarFormProps) {
               type="button"
               disabled={save.isPending}
               onClick={() => save.mutate(null)}
-              className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand disabled:opacity-60"
+              className="btn-secondary px-4 py-2"
             >
               Gỡ ảnh
             </button>

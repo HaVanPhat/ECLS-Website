@@ -5,7 +5,7 @@ import Icon from '../Icon.tsx'
 export default function HeroBanner() {
   return (
     <section className="relative overflow-hidden bg-brand-navy text-white">
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:flex md:h-[500px] md:flex-col md:justify-center md:py-0 md:pb-16">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 md:flex md:h-[500px] md:flex-col md:justify-center md:py-0">
         <h1 className="text-4xl leading-tight font-bold tracking-tight md:text-[3.4rem] md:leading-[1.1]">
           Đặt hàng online,
           <br />

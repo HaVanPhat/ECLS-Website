@@ -27,7 +27,7 @@ export default function RevenueChart({ days }: { days: DailyRevenue[] }) {
   const shownPoint = activeIndex === null ? bestPoint : points[activeIndex]
 
   return (
-    <figure className="rounded-lg bg-white p-4 shadow-sm">
+    <figure className="rounded-xl bg-white p-4 shadow-sm">
       <figcaption className="mb-6">
         <h2 className="font-semibold">Doanh thu từng {unitName}</h2>
         <p className="text-sm text-gray-600">
@@ -59,7 +59,7 @@ export default function RevenueChart({ days }: { days: DailyRevenue[] }) {
                   className="flex h-full min-w-0 flex-1 items-end justify-center px-px hover:bg-brand-light"
                 >
                   <div
-                    className="w-full max-w-6 rounded-t-sm bg-brand"
+                    className="w-full max-w-6 rounded-t-sm bg-linear-to-t from-brand to-brand-vivid"
                     style={{ height: `${(point.revenue / axisMax) * 100}%` }}
                   />
                 </div>

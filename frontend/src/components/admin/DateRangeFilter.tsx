@@ -9,7 +9,7 @@ type DateRangeFilterProps = {
   allLabel?: string
 }
 
-const inputClass = 'rounded-md border border-gray-300 bg-white px-3 py-2'
+const inputClass = 'rounded-lg border border-gray-300 bg-white px-3 py-2'
 
 // Nút chọn nhanh và hai ô ngày. Khoảng ngày nằm trên địa chỉ, nên tải lại trang vẫn còn.
 export default function DateRangeFilter({ from, to, allLabel }: DateRangeFilterProps) {
@@ -35,7 +35,7 @@ export default function DateRangeFilter({ from, to, allLabel }: DateRangeFilterP
   }
 
   return (
-    <div className="mb-4 flex flex-wrap items-end gap-3">
+    <div className="mb-4 flex flex-wrap items-end gap-3 rounded-xl bg-white p-3 shadow-sm">
       {presets.map((preset) => {
         const isSelected = preset.from === from && preset.to === to
         return (
@@ -44,7 +44,7 @@ export default function DateRangeFilter({ from, to, allLabel }: DateRangeFilterP
             type="button"
             aria-pressed={isSelected}
             onClick={() => applyRange(preset.from, preset.to)}
-            className={`cursor-pointer rounded-md border px-4 py-2 ${isSelected ? 'border-brand bg-brand text-white' : 'border-gray-300 bg-white hover:border-brand'}`}
+            className={`cursor-pointer rounded-full border px-4 py-2 ${isSelected ? 'border-brand bg-brand text-white' : 'border-gray-300 bg-white hover:border-brand-vivid hover:text-brand-vivid'}`}
           >
             {preset.label}
           </button>
@@ -60,7 +60,7 @@ export default function DateRangeFilter({ from, to, allLabel }: DateRangeFilterP
           <span className="mb-1 block text-sm">Đến ngày</span>
           <input type="date" name="to" defaultValue={to} required={!allLabel} className={inputClass} />
         </label>
-        <button type="submit" className="cursor-pointer rounded-md border border-brand bg-brand px-4 py-2 text-white hover:bg-brand-dark">
+        <button type="submit" className="btn-primary px-4 py-2">
           Xem
         </button>
       </form>

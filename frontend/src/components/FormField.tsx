@@ -21,7 +21,7 @@ export default function FormField({ label, error, ...inputProps }: FormFieldProp
         id={inputProps.name}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`w-full rounded-md border px-3 py-2 ${error ? 'border-red-700' : 'border-gray-300'}`}
+        className={`w-full rounded-lg border px-3 py-2 ${error ? 'border-red-700' : 'border-gray-300'}`}
       />
       {error && (
         <p id={errorId} className="mt-1 text-sm text-red-700">

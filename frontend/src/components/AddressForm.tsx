@@ -41,7 +41,7 @@ export default function AddressForm({ address, onClose }: AddressFormProps) {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="space-y-4 rounded-lg bg-white p-4 shadow-sm md:p-6"
+        className="space-y-4 rounded-xl bg-white p-4 shadow-sm md:p-6"
       >
         <h2 className="text-lg font-semibold">{address ? 'Sửa địa chỉ' : 'Thêm địa chỉ mới'}</h2>
         <ReceiverFields />
@@ -54,7 +54,7 @@ export default function AddressForm({ address, onClose }: AddressFormProps) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+            className="btn-primary px-6 py-2.5"
           >
             {isSubmitting ? 'Đang lưu...' : 'Lưu địa chỉ'}
           </button>
@@ -62,7 +62,7 @@ export default function AddressForm({ address, onClose }: AddressFormProps) {
             type="button"
             disabled={isSubmitting}
             onClick={onClose}
-            className="cursor-pointer rounded-md border border-gray-300 px-6 py-3 hover:border-brand disabled:cursor-default disabled:opacity-60"
+            className="btn-secondary px-6 py-2.5"
           >
             Hủy
           </button>

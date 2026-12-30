@@ -19,32 +19,40 @@ type ProfileInfoProps = {
 // Mục Thông tin, dùng chung cho trang của mình, trang mở từ quản trị và trang cho người khác xem. Chỉ để xem.
 export default function ProfileInfo({ fullName, email, role, avatarUrl, bio, joinedDate, children }: ProfileInfoProps) {
   return (
-    <div className="max-w-xl rounded-lg bg-white p-4 shadow-sm md:p-6">
-      <div className="mb-6 flex flex-wrap items-center gap-4">
-        <Avatar avatarUrl={avatarUrl} fullName={fullName} />
-        <div className="min-w-0 flex-1 wrap-anywhere">
-          <p className="text-xl font-bold">{fullName}</p>
-          {role && <p className="text-gray-600">{roleLabels[role]}</p>}
+    <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+      <div className="relative flex flex-wrap items-center gap-5 p-5 text-white md:p-7">
+        <img src="/banners/ke-hang.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-linear-to-r from-brand via-brand/90 to-brand/40" />
+        <div className="relative rounded-full ring-4 ring-white/80">
+          <Avatar avatarUrl={avatarUrl} fullName={fullName} />
+        </div>
+        <div className="relative min-w-0 flex-1 wrap-anywhere">
+          <p className="text-2xl font-bold">{fullName}</p>
+          {role && (
+            <p className="mt-2 w-fit rounded-full bg-white/20 px-3 py-0.5 text-sm font-medium">{roleLabels[role]}</p>
+          )}
         </div>
       </div>
-      <dl className="space-y-3 wrap-anywhere">
-        <div>
-          <dt className="text-sm text-gray-600">Giới thiệu</dt>
-          {/* whitespace-pre-line giữ chỗ xuống dòng mà người dùng đã gõ. */}
-          <dd className="whitespace-pre-line">{bio ?? 'Chưa có giới thiệu.'}</dd>
-        </div>
-        {email && (
-          <div>
-            <dt className="text-sm text-gray-600">Email</dt>
-            <dd className="font-medium">{email}</dd>
+      <div className="p-5 md:p-7">
+        <dl className="grid gap-5 wrap-anywhere md:grid-cols-2">
+          <div className="md:col-span-2">
+            <dt className="text-sm text-gray-600">Giới thiệu</dt>
+            {/* whitespace-pre-line giữ chỗ xuống dòng mà người dùng đã gõ. */}
+            <dd className="whitespace-pre-line">{bio ?? 'Chưa có giới thiệu.'}</dd>
           </div>
-        )}
-        <div>
-          <dt className="text-sm text-gray-600">Tham gia từ</dt>
-          <dd className="font-medium">{joinedDate}</dd>
-        </div>
-      </dl>
-      {children}
+          {email && (
+            <div>
+              <dt className="text-sm text-gray-600">Email</dt>
+              <dd className="font-medium">{email}</dd>
+            </div>
+          )}
+          <div>
+            <dt className="text-sm text-gray-600">Tham gia từ</dt>
+            <dd className="font-medium">{joinedDate}</dd>
+          </div>
+        </dl>
+        {children}
+      </div>
     </div>
   )
 }

@@ -6,7 +6,7 @@ import FormField from './FormField.tsx'
 import MapDialog, { type MapDraft } from './MapDialog.tsx'
 
 const buttonClass =
-  'cursor-pointer rounded-md border border-brand px-3 py-2 text-sm text-brand-dark hover:bg-brand-light'
+  'btn-secondary px-3 py-2 text-sm'
 
 const emptyDraft: MapDraft = { pin: null, focus: null, address: '', busyText: '', message: '' }
 

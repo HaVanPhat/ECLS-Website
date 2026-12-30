@@ -9,7 +9,7 @@ type AddressItemProps = {
 }
 
 const buttonClass =
-  'cursor-pointer rounded-md border border-gray-300 px-3 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60'
+  'btn-secondary px-3 py-2'
 
 export default function AddressItem({ address, onEdit }: AddressItemProps) {
   const queryClient = useQueryClient()
@@ -25,7 +25,7 @@ export default function AddressItem({ address, onEdit }: AddressItemProps) {
   const error = setDefault.error ?? remove.error
 
   return (
-    <li className="rounded-lg bg-white p-4 shadow-sm">
+    <li className="rounded-xl bg-white p-4 shadow-sm">
       <p className="font-semibold">
         {address.receiverName}
         {address.isDefault && (
@@ -52,7 +52,7 @@ export default function AddressItem({ address, onEdit }: AddressItemProps) {
               type="button"
               disabled={isBusy}
               onClick={() => remove.mutate()}
-              className="cursor-pointer rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800 disabled:cursor-default disabled:opacity-60"
+              className="btn-danger px-3 py-2"
             >
               Xác nhận xóa
             </button>

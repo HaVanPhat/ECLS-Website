@@ -33,7 +33,7 @@ export default function CategoryForm({ category, onClose }: CategoryFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3 rounded-lg bg-white p-4 shadow-sm">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
       <FormField
         label={category ? 'Tên danh mục' : 'Tên danh mục mới'}
         error={errors.name?.message}
@@ -46,7 +46,7 @@ export default function CategoryForm({ category, onClose }: CategoryFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-4 py-2"
         >
           {isSubmitting ? 'Đang lưu...' : 'Lưu'}
         </button>
@@ -54,7 +54,7 @@ export default function CategoryForm({ category, onClose }: CategoryFormProps) {
           type="button"
           disabled={isSubmitting}
           onClick={onClose}
-          className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-4 py-2"
         >
           Hủy
         </button>

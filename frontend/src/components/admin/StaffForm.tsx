@@ -36,7 +36,7 @@ export default function StaffForm({ onCreated, onClose }: StaffFormProps) {
       onSubmit={handleSubmit(onSubmit)}
       noValidate
       autoComplete="off"
-      className="max-w-xl space-y-4 rounded-lg bg-white p-4 shadow-sm"
+      className="max-w-xl space-y-4 rounded-xl bg-white p-4 shadow-sm"
     >
       {/* Các điều kiện giống form đăng ký của khách. Backend vẫn kiểm tra lại lần nữa. */}
       <FormField
@@ -79,7 +79,7 @@ export default function StaffForm({ onCreated, onClose }: StaffFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-4 py-2"
         >
           {isSubmitting ? 'Đang tạo...' : 'Tạo tài khoản'}
         </button>
@@ -87,7 +87,7 @@ export default function StaffForm({ onCreated, onClose }: StaffFormProps) {
           type="button"
           disabled={isSubmitting}
           onClick={onClose}
-          className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-4 py-2"
         >
           Hủy
         </button>

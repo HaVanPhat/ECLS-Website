@@ -10,7 +10,7 @@ import { formatDateTime, formatPrice } from '../../format.ts'
 // Chỉ tải thư viện bản đồ khi đơn có vị trí ghim.
 const PinMap = lazy(() => import('../../components/PinMap.tsx'))
 
-const cardClass = 'rounded-lg bg-white p-4 shadow-sm md:p-6'
+const cardClass = 'rounded-xl bg-white p-4 shadow-sm md:p-6'
 
 export default function AdminOrderDetailPage() {
   const { id = '' } = useParams()

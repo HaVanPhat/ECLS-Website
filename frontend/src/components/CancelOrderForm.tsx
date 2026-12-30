@@ -51,7 +51,7 @@ export default function CancelOrderForm({ orderId, canCancel, isStaff = false }:
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="cursor-pointer rounded-md border border-red-700 bg-white px-6 py-3 font-medium text-red-700 hover:bg-red-50"
+        className="btn-secondary text-red-700 px-6 py-2.5"
       >
         Hủy đơn
       </button>
@@ -62,7 +62,7 @@ export default function CancelOrderForm({ orderId, canCancel, isStaff = false }:
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-4 rounded-lg bg-white p-4 shadow-sm md:p-6"
+      className="space-y-4 rounded-xl bg-white p-4 shadow-sm md:p-6"
     >
       <h2 className="text-lg font-semibold">Bạn muốn hủy đơn này?</h2>
       <FormField
@@ -78,7 +78,7 @@ export default function CancelOrderForm({ orderId, canCancel, isStaff = false }:
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-red-700 px-6 py-3 font-medium text-white hover:bg-red-800 disabled:cursor-default disabled:opacity-60"
+          className="btn-danger px-6 py-2.5"
         >
           {isSubmitting ? 'Đang hủy...' : 'Xác nhận hủy'}
         </button>
@@ -86,7 +86,7 @@ export default function CancelOrderForm({ orderId, canCancel, isStaff = false }:
           type="button"
           disabled={isSubmitting}
           onClick={() => setIsOpen(false)}
-          className="cursor-pointer rounded-md border border-gray-300 px-6 py-3 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-6 py-2.5"
         >
           Không hủy
         </button>

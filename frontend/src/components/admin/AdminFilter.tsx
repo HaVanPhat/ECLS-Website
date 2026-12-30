@@ -36,14 +36,14 @@ export default function AdminFilter({ selects, searchLabel }: AdminFilterProps) 
   }
 
   return (
-    <div className="mb-4 flex flex-wrap gap-3">
+    <div className="mb-4 flex flex-wrap gap-3 rounded-xl bg-white p-3 shadow-sm">
       {selects.map((select) => (
         <select
           key={select.name}
           aria-label={select.label}
           value={searchParams.get(select.name) ?? ''}
           onChange={(event) => applyFilter(select.name, event.target.value)}
-          className="rounded-md border border-gray-300 bg-white px-3 py-2"
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2"
         >
           <option value="">{select.allLabel}</option>
           {select.options.map((option) => (
@@ -54,7 +54,7 @@ export default function AdminFilter({ selects, searchLabel }: AdminFilterProps) 
         </select>
       ))}
       {searchLabel && (
-        <form onSubmit={handleSubmit} role="search" className="flex min-w-64 flex-1">
+        <form onSubmit={handleSubmit} role="search" className="flex min-w-64 flex-1 gap-2">
           <input
             key={currentSearch}
             name="search"
@@ -63,9 +63,9 @@ export default function AdminFilter({ selects, searchLabel }: AdminFilterProps) 
             maxLength={100}
             placeholder={searchLabel}
             aria-label={searchLabel}
-            className="min-w-0 flex-1 rounded-l-md border border-gray-300 bg-white px-3 py-2"
+            className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2"
           />
-          <button type="submit" className="cursor-pointer rounded-r-md bg-brand px-4 py-2 text-white hover:bg-brand-dark">
+          <button type="submit" className="btn-primary px-5 py-2">
             Tìm
           </button>
         </form>

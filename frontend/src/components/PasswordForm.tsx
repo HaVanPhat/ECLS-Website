@@ -106,7 +106,7 @@ export default function PasswordForm({ email, hasPassword }: PasswordFormProps) 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:opacity-60"
+        className="btn-primary px-6 py-2.5"
       >
         {isSubmitting ? 'Đang lưu...' : hasPassword ? 'Đổi mật khẩu' : 'Đặt mật khẩu'}
       </button>

@@ -9,7 +9,7 @@ type CategoryItemProps = {
 }
 
 const buttonClass =
-  'cursor-pointer rounded-md border border-gray-300 px-3 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60'
+  'btn-secondary px-3 py-2'
 
 export default function CategoryItem({ category, onEdit }: CategoryItemProps) {
   const queryClient = useQueryClient()
@@ -24,7 +24,7 @@ export default function CategoryItem({ category, onEdit }: CategoryItemProps) {
   })
 
   return (
-    <li className="flex flex-wrap items-center gap-2 rounded-lg bg-white p-4 shadow-sm">
+    <li className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-4 shadow-sm">
       <p className="mr-auto font-semibold wrap-anywhere">{category.name}</p>
       {isConfirming ? (
         <>
@@ -33,7 +33,7 @@ export default function CategoryItem({ category, onEdit }: CategoryItemProps) {
             type="button"
             disabled={remove.isPending}
             onClick={() => remove.mutate()}
-            className="cursor-pointer rounded-md bg-red-700 px-3 py-2 text-white hover:bg-red-800 disabled:cursor-default disabled:opacity-60"
+            className="btn-danger px-3 py-2"
           >
             Xác nhận xóa
           </button>

@@ -9,7 +9,7 @@ export default function QuantityInput({ quantity, max, onChange }: QuantityInput
   const buttonClass = 'cursor-pointer px-3 py-1 text-lg disabled:cursor-default disabled:opacity-40'
 
   return (
-    <div className="inline-flex items-center rounded-md border border-gray-300 bg-white">
+    <div className="inline-flex items-center rounded-lg border border-gray-300 bg-white">
       <button
         type="button"
         aria-label="Giảm số lượng"

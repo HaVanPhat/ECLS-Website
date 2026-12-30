@@ -44,7 +44,7 @@ export default function SubmitTaskForm({ task, onClose }: SubmitTaskFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-4 py-2"
         >
           {isSubmitting ? 'Đang gửi...' : 'Gửi'}
         </button>
@@ -52,7 +52,7 @@ export default function SubmitTaskForm({ task, onClose }: SubmitTaskFormProps) {
           type="button"
           disabled={isSubmitting}
           onClick={onClose}
-          className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-4 py-2"
         >
           Thôi
         </button>

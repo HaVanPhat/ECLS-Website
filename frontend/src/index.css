@@ -22,7 +22,22 @@
 /* Nút chính dạng viên thuốc. Gom vào một class để đổi một chỗ là mọi nút đổi theo.
    Khoảng đệm và cỡ chữ thì ghi thêm ở từng nút, ví dụ "btn-primary px-6 py-2". */
 @utility btn-primary {
-  @apply inline-block cursor-pointer rounded-full bg-linear-to-r from-brand-vivid to-brand text-center font-semibold text-white transition hover:brightness-110;
+  @apply inline-block cursor-pointer rounded-full bg-linear-to-r from-brand-vivid to-brand text-center font-semibold text-white transition hover:brightness-110 disabled:cursor-default disabled:opacity-60 disabled:hover:brightness-100;
+}
+
+/* Nút phụ viền xám, dùng cho Sửa, Hủy, Đổi ảnh. */
+@utility btn-secondary {
+  @apply inline-block cursor-pointer rounded-full border border-gray-300 bg-white text-center font-medium transition hover:border-brand-vivid hover:text-brand-vivid disabled:cursor-default disabled:opacity-60;
+}
+
+/* Nút trắng, dùng trên nền xanh. */
+@utility btn-light {
+  @apply cursor-pointer rounded-full bg-white font-semibold text-brand transition hover:bg-brand-light;
+}
+
+/* Nút đỏ cho việc khó lấy lại như xóa, khóa, hủy đơn. */
+@utility btn-danger {
+  @apply inline-block cursor-pointer rounded-full bg-red-700 text-center font-semibold text-white transition hover:bg-red-800 disabled:cursor-default disabled:opacity-60;
 }
 
 /* Luôn chừa chỗ cho thanh cuộn. Nếu không, chuyển từ trang ngắn sang trang dài

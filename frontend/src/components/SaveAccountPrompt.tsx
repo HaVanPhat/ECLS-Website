@@ -15,7 +15,7 @@ export default function SaveAccountPrompt({ email, password, onDone }: SaveAccou
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-sm">
+    <div className="mx-auto max-w-md rounded-xl bg-white p-6 shadow-sm">
       <title>Đăng ký thành công | ECLS</title>
       <h1 className="mb-4 text-2xl font-bold">Đăng ký thành công</h1>
       <p className="mb-2 wrap-anywhere">
@@ -29,14 +29,14 @@ export default function SaveAccountPrompt({ email, password, onDone }: SaveAccou
         <button
           type="button"
           onClick={save}
-          className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
+          className="btn-primary px-6 py-2.5"
         >
           Lưu
         </button>
         <button
           type="button"
           onClick={onDone}
-          className="cursor-pointer rounded-md border border-gray-300 px-6 py-3 hover:border-brand"
+          className="btn-secondary px-6 py-2.5"
         >
           Không lưu
         </button>

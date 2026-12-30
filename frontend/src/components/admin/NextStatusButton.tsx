@@ -30,7 +30,7 @@ export default function NextStatusButton({ orderId, nextStatus }: NextStatusButt
           type="button"
           disabled={update.isPending}
           onClick={() => update.mutate(nextStatus)}
-          className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-6 py-2.5"
         >
           {update.isPending ? 'Đang lưu...' : buttonLabels[nextStatus]}
         </button>

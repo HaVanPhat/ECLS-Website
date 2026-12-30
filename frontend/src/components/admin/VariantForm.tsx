@@ -67,7 +67,7 @@ export default function VariantForm({ productId, variant, onClose }: VariantForm
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-3 rounded-md border border-brand bg-brand-light p-3"
+      className="space-y-3 rounded-lg border border-brand bg-brand-light p-3"
     >
       <FormField
         label="Tên phân loại"
@@ -103,7 +103,7 @@ export default function VariantForm({ productId, variant, onClose }: VariantForm
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-4 py-2"
         >
           {isSubmitting ? 'Đang lưu...' : 'Lưu phân loại'}
         </button>
@@ -111,7 +111,7 @@ export default function VariantForm({ productId, variant, onClose }: VariantForm
           type="button"
           disabled={isSubmitting}
           onClick={onClose}
-          className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-4 py-2"
         >
           Hủy
         </button>

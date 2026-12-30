@@ -52,7 +52,7 @@ export default function OrderListPage() {
               <li key={order.id}>
                 <Link
                   to={`/orders/${order.id}`}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-white p-4 shadow-sm hover:shadow-md"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4 shadow-sm hover:shadow-md"
                 >
                   <div>
                     {order.items.slice(0, maxVisibleItems).map((item) => (

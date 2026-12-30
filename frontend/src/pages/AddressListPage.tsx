@@ -42,7 +42,7 @@ export default function AddressListPage() {
             <button
               type="button"
               onClick={() => setEditing('new')}
-              className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
+              className="btn-primary px-6 py-2.5"
             >
               Thêm địa chỉ mới
             </button>

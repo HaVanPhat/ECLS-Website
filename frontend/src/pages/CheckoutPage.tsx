@@ -80,7 +80,7 @@ export default function CheckoutPage() {
   // Phải xét trước giỏ trống, vì đặt xong thì giỏ đã được xóa.
   if (createdOrder) {
     return (
-      <div className="mx-auto max-w-md rounded-lg bg-white p-6 text-center shadow-sm">
+      <div className="mx-auto max-w-md rounded-xl bg-white p-6 text-center shadow-sm">
         <title>Đặt hàng thành công | ECLS</title>
         <h1 className="mb-4 text-2xl font-bold">Đặt hàng thành công</h1>
         <p>
@@ -92,7 +92,7 @@ export default function CheckoutPage() {
         )}
         <Link
           to={`/orders/${createdOrder.id}`}
-          className="mb-4 inline-block rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
+          className="btn-primary mb-4 px-6 py-2.5"
         >
           Xem đơn hàng
         </Link>
@@ -144,7 +144,7 @@ export default function CheckoutPage() {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="space-y-4 rounded-lg bg-white p-4 shadow-sm md:p-6"
+            className="space-y-4 rounded-xl bg-white p-4 shadow-sm md:p-6"
           >
             {addresses.length > 0 && (
               <fieldset className="space-y-2">
@@ -152,7 +152,7 @@ export default function CheckoutPage() {
                 {addresses.map((address) => (
                   <label
                     key={address.id}
-                    className="flex cursor-pointer gap-3 rounded-md border border-gray-300 p-3 has-checked:border-brand has-checked:bg-brand-light"
+                    className="flex cursor-pointer gap-3 rounded-lg border border-gray-300 p-3 has-checked:border-brand has-checked:bg-brand-light"
                   >
                     <input
                       type="radio"
@@ -173,7 +173,7 @@ export default function CheckoutPage() {
                     </span>
                   </label>
                 ))}
-                <label className="flex cursor-pointer gap-3 rounded-md border border-gray-300 p-3 has-checked:border-brand has-checked:bg-brand-light">
+                <label className="flex cursor-pointer gap-3 rounded-lg border border-gray-300 p-3 has-checked:border-brand has-checked:bg-brand-light">
                   <input
                     type="radio"
                     name="address"
@@ -217,14 +217,14 @@ export default function CheckoutPage() {
               type="submit"
               // Khóa nút trong lúc gửi, để bấm hai lần không thành hai đơn.
               disabled={isSubmitting || hasProblem}
-              className="w-full cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+              className="btn-primary w-full px-6 py-2.5"
             >
               {isSubmitting ? 'Đang đặt hàng...' : 'Đặt hàng'}
             </button>
           </form>
         </FormProvider>
 
-        <section className="rounded-lg bg-white p-4 shadow-sm md:p-6">
+        <section className="rounded-xl bg-white p-4 shadow-sm md:p-6">
           <h2 className="mb-3 text-lg font-semibold">Đơn hàng của bạn</h2>
           <ul className="space-y-3">
             {lines.map((line) => (
@@ -248,7 +248,7 @@ export default function CheckoutPage() {
               <span className="text-brand-dark">{formatPrice(total)}</span>
             </p>
           )}
-          <Link to="/cart" className="mt-3 inline-block text-brand-dark underline">
+          <Link to="/cart" className="mt-3 text-brand-dark underline">
             Sửa giỏ hàng
           </Link>
         </section>

@@ -53,7 +53,7 @@ export default function PinMap({ pin, focus, onPinChange }: PinMapProps) {
     <MapContainer
       center={pin ? [pin.latitude, pin.longitude] : defaultCenter}
       zoom={pin ? 17 : 13}
-      className="isolate h-[55dvh] rounded-md border border-gray-300"
+      className="isolate h-[55dvh] rounded-lg border border-gray-300"
     >
       {/* Giấy phép của OpenStreetMap bắt buộc hiện dòng ghi nguồn này trên bản đồ. */}
       <TileLayer

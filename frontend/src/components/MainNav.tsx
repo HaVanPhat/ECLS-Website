@@ -1,22 +1,25 @@
 import { NavLink, useLocation, useMatch } from 'react-router'
 import { useIsAdmin, useIsStaff } from '../authStore.ts'
 import { useUnseenTaskCount } from '../useUnseenTaskCount.ts'
+import Icon, { type IconName } from './Icon.tsx'
 import ShopNav from './ShopNav.tsx'
 import UnseenBadge from './UnseenBadge.tsx'
 
-const adminMenu = [
-  { to: '/admin/orders', label: 'Đơn hàng' },
-  { to: '/admin/products', label: 'Sản phẩm' },
-  { to: '/admin/categories', label: 'Danh mục' },
-  { to: '/admin/tasks', label: 'Công việc' },
-  { to: '/admin/revenue', label: 'Doanh thu' },
-  { to: '/admin/accounts', label: 'Tài khoản' },
-  { to: '/admin/activities', label: 'Lịch sử' },
+type MenuItem = { to: string; label: string; icon: IconName }
+
+const adminMenu: MenuItem[] = [
+  { to: '/admin/orders', label: 'Đơn hàng', icon: 'orders' },
+  { to: '/admin/products', label: 'Sản phẩm', icon: 'package' },
+  { to: '/admin/categories', label: 'Danh mục', icon: 'tags' },
+  { to: '/admin/tasks', label: 'Công việc', icon: 'check' },
+  { to: '/admin/revenue', label: 'Doanh thu', icon: 'revenue' },
+  { to: '/admin/accounts', label: 'Tài khoản', icon: 'accounts' },
+  { to: '/admin/activities', label: 'Lịch sử', icon: 'history' },
 ]
 
-const profileMenu = [
-  { to: '/profile', label: 'Thông tin' },
-  { to: '/profile/settings', label: 'Cài đặt' },
+const profileMenu: MenuItem[] = [
+  { to: '/profile', label: 'Thông tin', icon: 'user' },
+  { to: '/profile/settings', label: 'Cài đặt', icon: 'settings' },
 ]
 
 // Nhân viên thấy mọi mục, trừ Doanh thu.
@@ -32,10 +35,10 @@ export default function MainNav() {
   const managementMenu = isAdmin ? adminMenu : staffMenu
   // Đang xem trang cá nhân của một tài khoản, mở từ trang quản trị.
   const accountId = useMatch('/admin/accounts/:id/*')?.params.id
-  const accountMenu = [
-    { to: `/admin/accounts/${accountId}`, label: 'Thông tin' },
+  const accountMenu: MenuItem[] = [
+    { to: `/admin/accounts/${accountId}`, label: 'Thông tin', icon: 'user' },
     // Chỉ quản trị viên thay đổi được tài khoản của người khác.
-    ...(isAdmin ? [{ to: `/admin/accounts/${accountId}/settings`, label: 'Cài đặt' }] : []),
+    ...(isAdmin ? [{ to: `/admin/accounts/${accountId}/settings`, label: 'Cài đặt', icon: 'settings' as const }] : []),
   ]
 
   let menu
@@ -68,9 +71,10 @@ export default function MainNav() {
             end={item.label === 'Thông tin'}
             // Chỉ mục Công việc có relative, nhờ vậy số ở góc luôn nằm trên nền của mục bên cạnh.
             className={({ isActive }) =>
-              `border-y-4 border-transparent px-4 py-2 whitespace-nowrap font-medium hover:text-brand-vivid ${isActive ? 'border-b-brand-vivid text-brand-vivid' : ''} ${item.to === '/admin/tasks' ? 'relative' : ''}`
+              `flex items-center gap-2 border-y-4 border-transparent px-4 py-2 whitespace-nowrap font-medium hover:text-brand-vivid ${isActive ? 'border-b-brand-vivid text-brand-vivid' : ''} ${item.to === '/admin/tasks' ? 'relative' : ''}`
             }
           >
+            <Icon name={item.icon} className="size-5" />
             {item.label}
             {item.to === '/admin/tasks' && <UnseenBadge count={unseenCount} className="-top-2 -right-1" />}
           </NavLink>

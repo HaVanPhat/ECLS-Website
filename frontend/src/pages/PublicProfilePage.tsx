@@ -23,7 +23,7 @@ export default function PublicProfilePage() {
   return (
     <>
       <title>Trang cá nhân | ECLS</title>
-      <h1 className="mb-4 text-2xl font-bold">Trang cá nhân</h1>
+      <h1 className="sr-only">Trang cá nhân</h1>
 
       {profileQuery.isPending && <p>Đang tải trang cá nhân...</p>}
       {profileQuery.isError && (
@@ -45,7 +45,7 @@ export default function PublicProfilePage() {
                   <li key={product.productId}>
                     <Link
                       to={`/products/${product.productId}`}
-                      className="block h-full rounded-lg bg-white p-3 shadow-sm hover:shadow-md"
+                      className="block h-full rounded-xl bg-white p-3 shadow-sm hover:shadow-md"
                     >
                       <ProductImage imageUrl={product.imageUrl} name={product.name} />
                       <p className="mt-3 font-semibold wrap-anywhere">{product.name}</p>

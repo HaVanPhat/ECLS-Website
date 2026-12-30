@@ -50,7 +50,7 @@ export default function ProductCreateForm() {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="space-y-4 rounded-lg bg-white p-4 shadow-sm md:p-6"
+        className="space-y-4 rounded-xl bg-white p-4 shadow-sm md:p-6"
       >
         <ProductInfoFields />
 
@@ -59,7 +59,7 @@ export default function ProductCreateForm() {
           Ví dụ 100g, 500g. Sản phẩm không chia loại thì giữ nguyên một dòng "Mặc định".
         </p>
         {fields.map((item, index) => (
-          <div key={item.id} className="grid items-start gap-3 rounded-md border border-gray-200 p-3 md:grid-cols-4">
+          <div key={item.id} className="grid items-start gap-3 rounded-lg border border-gray-200 p-3 md:grid-cols-4">
             <FormField
               label="Tên phân loại"
               error={errors.variants?.[index]?.name?.message}
@@ -82,7 +82,7 @@ export default function ProductCreateForm() {
               <button
                 type="button"
                 onClick={() => remove(index)}
-                className="cursor-pointer rounded-md border border-gray-300 px-3 py-2 hover:border-brand md:mt-7"
+                className="btn-secondary px-3 py-2 md:mt-7"
               >
                 Bỏ dòng này
               </button>
@@ -92,7 +92,7 @@ export default function ProductCreateForm() {
         <button
           type="button"
           onClick={() => append({ name: '', price: '', stockQuantity: '' })}
-          className="cursor-pointer rounded-md border border-brand px-4 py-2 text-brand-dark hover:bg-brand-light"
+          className="btn-secondary px-4 py-2"
         >
           Thêm phân loại
         </button>
@@ -106,7 +106,7 @@ export default function ProductCreateForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+            className="btn-primary px-6 py-2.5"
           >
             {isSubmitting ? 'Đang lưu...' : 'Tạo sản phẩm'}
           </button>

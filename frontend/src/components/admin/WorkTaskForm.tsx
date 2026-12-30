@@ -67,7 +67,7 @@ export default function WorkTaskForm({ task, onClose }: WorkTaskFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3 rounded-lg bg-white p-4 shadow-sm">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
       <FormField
         label="Tên việc"
         error={errors.title?.message}
@@ -106,7 +106,7 @@ export default function WorkTaskForm({ task, onClose }: WorkTaskFormProps) {
             id="assigneeId"
             aria-invalid={errors.assigneeId ? true : undefined}
             aria-describedby={errors.assigneeId ? 'assigneeId-error' : undefined}
-            className={`w-full rounded-md border bg-white px-3 py-2 ${errors.assigneeId ? 'border-red-700' : 'border-gray-300'}`}
+            className={`w-full rounded-lg border bg-white px-3 py-2 ${errors.assigneeId ? 'border-red-700' : 'border-gray-300'}`}
             {...field('assigneeId', { required: 'Vui lòng chọn người làm.' })}
           >
             <option value="">Chọn người làm</option>
@@ -138,7 +138,7 @@ export default function WorkTaskForm({ task, onClose }: WorkTaskFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-4 py-2"
         >
           {isSubmitting ? 'Đang lưu...' : task ? 'Lưu' : 'Giao việc'}
         </button>
@@ -146,7 +146,7 @@ export default function WorkTaskForm({ task, onClose }: WorkTaskFormProps) {
           type="button"
           disabled={isSubmitting}
           onClick={onClose}
-          className="cursor-pointer rounded-md border border-gray-300 px-4 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-4 py-2"
         >
           Thôi
         </button>

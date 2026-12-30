@@ -80,7 +80,7 @@ export default function AccountActionForm({ account, action, onDone, onClose }: 
           type="button"
           disabled={isSubmitting}
           onClick={onClose}
-          className="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-3 py-2"
         >
           Thôi
         </button>

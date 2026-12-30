@@ -44,7 +44,7 @@ export default function ProductInfoForm({ product }: ProductInfoFormProps) {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="space-y-4 rounded-lg bg-white p-4 shadow-sm md:p-6"
+        className="space-y-4 rounded-xl bg-white p-4 shadow-sm md:p-6"
       >
         <h2 className="text-lg font-semibold">Thông tin chung</h2>
         <ProductInfoFields />
@@ -60,7 +60,7 @@ export default function ProductInfoForm({ product }: ProductInfoFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+          className="btn-primary px-6 py-2.5"
         >
           {isSubmitting ? 'Đang lưu...' : 'Lưu thông tin'}
         </button>
