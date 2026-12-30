@@ -7,6 +7,7 @@ import AdminAccountDetailPage from './pages/admin/AdminAccountDetailPage.tsx'
 import AdminAccountPage from './pages/admin/AdminAccountPage.tsx'
 import AdminActivityPage from './pages/admin/AdminActivityPage.tsx'
 import AdminCategoryPage from './pages/admin/AdminCategoryPage.tsx'
+import AdminChatPage from './pages/admin/AdminChatPage.tsx'
 import AdminOrderDetailPage from './pages/admin/AdminOrderDetailPage.tsx'
 import AdminOrderListPage from './pages/admin/AdminOrderListPage.tsx'
 import AdminProductListPage from './pages/admin/AdminProductListPage.tsx'
@@ -62,6 +63,8 @@ export const router = createBrowserRouter([
           { path: 'products/:id', element: <AdminProductPage /> },
           { path: 'categories', element: <AdminCategoryPage /> },
           { path: 'tasks', element: <AdminTaskPage /> },
+          // Không có id thì chỉ hiện danh sách chat.
+          { path: 'chat/:id?', element: <AdminChatPage /> },
           { path: 'accounts', element: <AdminAccountPage /> },
           { path: 'accounts/:id', element: <AdminAccountDetailPage section="info" /> },
           { path: 'activities', element: <AdminActivityPage /> },

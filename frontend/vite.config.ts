@@ -12,6 +12,8 @@ export default defineConfig({
       // Chuyển mọi địa chỉ /api sang backend, nhờ vậy trình duyệt coi web và API
       // là cùng một nơi và không chặn.
       '/api': 'http://localhost:5067',
+      // Kết nối luôn mở của chat nội bộ. ws: true để Vite chuyển cả WebSocket, không chỉ lời gọi thường.
+      '/hubs': { target: 'http://localhost:5067', ws: true },
       // Ảnh sản phẩm cũng do backend giữ.
       '/uploads': 'http://localhost:5067',
     },
