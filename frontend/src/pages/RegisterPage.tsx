@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form'
 import { Link, Navigate, useLocation } from 'react-router'
 import { ApiError, login, register } from '../api.ts'
 import { useAuthStore } from '../authStore.ts'
+import AuthPanel from '../components/AuthPanel.tsx'
 import FormField from '../components/FormField.tsx'
 import SaveAccountPrompt from '../components/SaveAccountPrompt.tsx'
 
@@ -52,9 +53,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl bg-white p-6 shadow-sm">
+    <AuthPanel title="Đăng ký tài khoản">
       <title>Đăng ký | ECLS</title>
-      <h1 className="mb-4 text-2xl font-bold">Đăng ký tài khoản</h1>
 
       {/* Các điều kiện phải khớp với RegisterRequest trong backend. Backend vẫn kiểm tra lại lần nữa. */}
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
@@ -114,6 +114,6 @@ export default function RegisterPage() {
           Đăng nhập
         </Link>
       </p>
-    </div>
+    </AuthPanel>
   )
 }

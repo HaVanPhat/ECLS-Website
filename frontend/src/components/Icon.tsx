@@ -70,6 +70,12 @@ const shapes = {
       <path d="m9 14 2 2 4-4" />
     </>
   ),
+  success: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m16 9-5.5 5.5L8 12" />
+    </>
+  ),
   truck: (
     <>
       <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />

@@ -1,11 +1,15 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
-import { Link, Navigate } from 'react-router'
+import { Link, Navigate, useSearchParams } from 'react-router'
 import { createAddress, createOrder, getAddresses } from '../api.ts'
 import { useAuthStore } from '../authStore.ts'
-import { useCartLines, useCartStore } from '../cartStore.ts'
+import { type CartItem, useCartItems, useCartStore, useOrderLines } from '../cartStore.ts'
+import EmptyCart from '../components/EmptyCart.tsx'
 import FormField from '../components/FormField.tsx'
+import Icon from '../components/Icon.tsx'
+import OrderSummary from '../components/OrderSummary.tsx'
+import PageBanner from '../components/PageBanner.tsx'
 import ReceiverFields from '../components/ReceiverFields.tsx'
 import { formatPrice } from '../format.ts'
 import type { OrderDetail, SaveAddressRequest } from '../types.ts'
@@ -15,10 +19,23 @@ type CheckoutForm = SaveAddressRequest & {
   saveAddress: boolean
 }
 
+// "Mua ngay" ghi món cần mua lên địa chỉ, ví dụ /checkout?productId=3&variantId=5&quantity=2.
+// Nhờ vậy đăng nhập xong hoặc tải lại trang vẫn còn món đó. Thiếu hoặc sai số thì trả về null.
+function readBuyNowItem(searchParams: URLSearchParams): CartItem | null {
+  const [productId, variantId, quantity] = ['productId', 'variantId', 'quantity'].map((name) =>
+    Number(searchParams.get(name)),
+  )
+  const isValid = [productId, variantId, quantity].every((value) => Number.isInteger(value) && value > 0)
+  return isValid ? { productId, variantId, quantity } : null
+}
+
 export default function CheckoutPage() {
+  const [searchParams] = useSearchParams()
+  const buyNowItem = readBuyNowItem(searchParams)
+  const cartItems = useCartItems()
   const session = useAuthStore((state) => state.session)
   const clearCart = useCartStore((state) => state.clear)
-  const { lines, isPending, error, hasProblem, total } = useCartLines()
+  const { lines, isPending, error, hasProblem, total } = useOrderLines(buyNowItem ? [buyNowItem] : cartItems)
   const queryClient = useQueryClient()
   // null nghĩa là chưa đặt xong.
   const [createdOrder, setCreatedOrder] = useState<OrderDetail | null>(null)
@@ -69,7 +86,8 @@ export default function CheckoutPage() {
         queryClient.invalidateQueries({ queryKey: ['addresses'] })
       }
       setCreatedOrder(order)
-      clearCart()
+      // Mua ngay không đụng tới giỏ, nên các món trong giỏ vẫn giữ nguyên.
+      if (!buyNowItem) clearCart()
     } catch (error) {
       setError('root', { message: (error as Error).message })
       // Có thể vừa có người mua mất hàng, nên tải lại giá và tồn kho.
@@ -80,8 +98,9 @@ export default function CheckoutPage() {
   // Phải xét trước giỏ trống, vì đặt xong thì giỏ đã được xóa.
   if (createdOrder) {
     return (
-      <div className="mx-auto max-w-md rounded-xl bg-white p-6 text-center shadow-sm">
+      <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow-sm">
         <title>Đặt hàng thành công | ECLS</title>
+        <Icon name="success" className="mx-auto mb-3 size-16 text-green-600" />
         <h1 className="mb-4 text-2xl font-bold">Đặt hàng thành công</h1>
         <p>
           Mã đơn của bạn là <strong>#{createdOrder.id}</strong>.
@@ -106,7 +125,7 @@ export default function CheckoutPage() {
   }
 
   // Giỏ nằm trong localStorage nên vẫn còn sau khi đăng nhập.
-  if (!session) return <Navigate to="/login" state={{ from: '/checkout' }} replace />
+  if (!session) return <Navigate to="/login" state={{ from: `/checkout?${searchParams}` }} replace />
 
   // Chỉ để báo sớm cho dễ hiểu. Backend vẫn tự chặn tài khoản không phải khách.
   if (!isCustomer) {
@@ -114,14 +133,7 @@ export default function CheckoutPage() {
   }
 
   if (lines.length === 0) {
-    return (
-      <p>
-        Giỏ hàng đang trống.{' '}
-        <Link to="/products" className="text-brand-dark underline">
-          Xem sản phẩm
-        </Link>
-      </p>
-    )
+    return <EmptyCart />
   }
 
   if (isPending || addressesQuery.isPending) return <p>Đang tải giỏ hàng và địa chỉ...</p>
@@ -137,15 +149,16 @@ export default function CheckoutPage() {
   return (
     <>
       <title>Đặt hàng | ECLS</title>
-      <h1 className="mb-4 text-2xl font-bold">Đặt hàng</h1>
+      <PageBanner title="Đặt hàng" icon="orders" />
 
-      <div className="grid items-start gap-6 md:grid-cols-2">
+      <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
         <FormProvider {...form}>
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
             className="space-y-4 rounded-xl bg-white p-4 shadow-sm md:p-6"
           >
+            <h2 className="text-lg font-bold">Thông tin nhận hàng</h2>
             {addresses.length > 0 && (
               <fieldset className="space-y-2">
                 <legend className="mb-1 font-medium">Giao tới</legend>
@@ -205,7 +218,11 @@ export default function CheckoutPage() {
               {...field('note', { maxLength: { value: 500, message: 'Ghi chú tối đa 500 ký tự.' } })}
             />
 
-            <p>Thanh toán bằng tiền mặt khi nhận hàng (COD).</p>
+            <h2 className="pt-2 text-lg font-bold">Thanh toán</h2>
+            <p className="flex items-center gap-3 rounded-lg border border-brand bg-brand-light p-3">
+              <Icon name="banknote" className="size-7 text-brand-vivid" />
+              Tiền mặt khi nhận hàng (COD)
+            </p>
 
             {errors.root && (
               <p role="alert" className="text-red-700">
@@ -217,41 +234,20 @@ export default function CheckoutPage() {
               type="submit"
               // Khóa nút trong lúc gửi, để bấm hai lần không thành hai đơn.
               disabled={isSubmitting || hasProblem}
-              className="btn-primary w-full px-6 py-2.5"
+              className="btn-primary w-full px-6 py-3"
             >
               {isSubmitting ? 'Đang đặt hàng...' : 'Đặt hàng'}
             </button>
           </form>
         </FormProvider>
 
-        <section className="rounded-xl bg-white p-4 shadow-sm md:p-6">
-          <h2 className="mb-3 text-lg font-semibold">Đơn hàng của bạn</h2>
-          <ul className="space-y-3">
-            {lines.map((line) => (
-              <li key={line.variantId} className="flex justify-between gap-4">
-                <div>
-                  <p>{line.product?.name ?? 'Sản phẩm không còn trên trang'}</p>
-                  <p className="text-sm text-gray-600">
-                    {line.variant && `${line.variant.name}, `}số lượng {line.quantity}
-                  </p>
-                  {line.problem && <p className="font-medium text-red-700">{line.problem}</p>}
-                </div>
-                {line.variant && (
-                  <p className="whitespace-nowrap">{formatPrice(line.variant.price * line.quantity)}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-          {!hasProblem && (
-            <p className="mt-4 flex justify-between border-t border-gray-200 pt-4 text-lg font-semibold">
-              <span>Tổng tiền</span>
-              <span className="text-brand-dark">{formatPrice(total)}</span>
-            </p>
-          )}
-          <Link to="/cart" className="mt-3 text-brand-dark underline">
-            Sửa giỏ hàng
-          </Link>
-        </section>
+        <OrderSummary
+          lines={lines}
+          total={total}
+          hasProblem={hasProblem}
+          editUrl={buyNowItem ? `/products/${buyNowItem.productId}` : '/cart'}
+          editText={buyNowItem ? 'Quay lại sản phẩm' : 'Sửa giỏ hàng'}
+        />
       </div>
     </>
   )

@@ -1,4 +1,5 @@
 import { askBrowserToSavePassword, rememberEmail } from '../savedAccount.ts'
+import AuthPanel from './AuthPanel.tsx'
 
 type SaveAccountPromptProps = {
   email: string
@@ -15,9 +16,8 @@ export default function SaveAccountPrompt({ email, password, onDone }: SaveAccou
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl bg-white p-6 shadow-sm">
+    <AuthPanel title="Đăng ký thành công">
       <title>Đăng ký thành công | ECLS</title>
-      <h1 className="mb-4 text-2xl font-bold">Đăng ký thành công</h1>
       <p className="mb-2 wrap-anywhere">
         Bạn có muốn lưu tài khoản <strong>{email}</strong> và mật khẩu trên máy này không? Lần sau trang đăng nhập sẽ
         điền sẵn.
@@ -41,6 +41,6 @@ export default function SaveAccountPrompt({ email, password, onDone }: SaveAccou
           Không lưu
         </button>
       </div>
-    </div>
+    </AuthPanel>
   )
 }

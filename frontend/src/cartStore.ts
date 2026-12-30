@@ -87,10 +87,16 @@ export function useCartItems() {
   return useCartStore((state) => state.carts[key] ?? emptyCart)
 }
 
-// Ghép giỏ hàng với thông tin sản phẩm mới nhất. Trang giỏ hàng và trang đặt hàng cùng dùng.
+// Các món trong giỏ, kèm thông tin sản phẩm mới nhất.
 export function useCartLines() {
-  const items = useCartItems()
+  return useOrderLines(useCartItems())
+}
 
+export type OrderLine = ReturnType<typeof useOrderLines>['lines'][number]
+
+// Ghép danh sách món với thông tin sản phẩm mới nhất.
+// Nhận danh sách từ ngoài vào, vì "Mua ngay" chỉ đặt một món mà không lấy cả giỏ.
+export function useOrderLines(items: CartItem[]) {
   // Hai phân loại của cùng một sản phẩm thì chỉ cần tải sản phẩm đó một lần.
   const productIds = [...new Set(items.map((item) => item.productId))]
   const productQueries = useQueries({
