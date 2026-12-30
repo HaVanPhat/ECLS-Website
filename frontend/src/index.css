@@ -17,6 +17,21 @@
   --color-brand-navy: #062c7e;
   --color-accent: #d3202b;
   --color-page: #eaf0fb;
+
+  /* Ba chấm nảy lên lúc chờ chatbot trả lời, dùng bằng class animate-typing. */
+  --animate-typing: typing 1.2s ease-in-out infinite;
+  @keyframes typing {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.5;
+    }
+    30% {
+      transform: translateY(-5px);
+      opacity: 1;
+    }
+  }
 }
 
 /* Nút chính dạng viên thuốc. Gom vào một class để đổi một chỗ là mọi nút đổi theo.

@@ -5,6 +5,7 @@ import { getFaqs } from '../../api.ts'
 import { useChatbotStore } from '../../chatbotStore.ts'
 import Icon from '../Icon.tsx'
 import ChatbotBubble from './ChatbotBubble.tsx'
+import TypingBubble from './TypingBubble.tsx'
 
 type ChatbotPanelProps = {
   onClose: () => void
@@ -104,7 +105,7 @@ export default function ChatbotPanel({ onClose }: ChatbotPanelProps) {
             <ChatbotBubble message={message} onNavigate={handleNavigate} />
           </div>
         ))}
-        {isSending && <p className="text-sm text-gray-600">Đang trả lời...</p>}
+        {isSending && <TypingBubble />}
 
         {showFaqs && faqsQuery.data && (
           <div>
