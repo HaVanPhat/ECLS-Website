@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form'
 import { Link, Navigate, useLocation } from 'react-router'
 import { login } from '../api.ts'
 import { useAuthStore } from '../authStore.ts'
+import AuthPanel from '../components/AuthPanel.tsx'
 import FormField from '../components/FormField.tsx'
 import GoogleLogin from '../components/GoogleLogin.tsx'
 import { askBrowserToSavePassword, forgetEmail, getRememberedEmail, rememberEmail } from '../savedAccount.ts'
@@ -46,9 +47,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-xl bg-white p-6 shadow-sm">
+    <AuthPanel title="Đăng nhập">
       <title>Đăng nhập | ECLS</title>
-      <h1 className="mb-4 text-2xl font-bold">Đăng nhập</h1>
 
       {/* noValidate tắt câu báo lỗi có sẵn của trình duyệt, để dùng câu tiếng Việt bên dưới. */}
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
@@ -96,6 +96,6 @@ export default function LoginPage() {
           Đăng ký
         </Link>
       </p>
-    </div>
+    </AuthPanel>
   )
 }

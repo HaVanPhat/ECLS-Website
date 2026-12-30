@@ -1,6 +1,8 @@
 import { Link } from 'react-router'
 import { useIsStaff } from '../authStore.ts'
 import { useCartLines, useCartStore } from '../cartStore.ts'
+import EmptyCart from '../components/EmptyCart.tsx'
+import PageBanner from '../components/PageBanner.tsx'
 import ProductImage from '../components/ProductImage.tsx'
 import QuantityInput from '../components/QuantityInput.tsx'
 import { formatPrice } from '../format.ts'
@@ -16,16 +18,9 @@ export default function CartPage() {
   return (
     <>
       <title>Giỏ hàng | ECLS</title>
-      <h1 className="mb-4 text-2xl font-bold">Giỏ hàng</h1>
+      <PageBanner title="Giỏ hàng" icon="cart" />
 
-      {lines.length === 0 && (
-        <p>
-          Giỏ hàng đang trống.{' '}
-          <Link to="/products" className="text-brand-dark underline">
-            Xem sản phẩm
-          </Link>
-        </p>
-      )}
+      {lines.length === 0 && <EmptyCart />}
       {isPending && <p>Đang tải giỏ hàng...</p>}
       {error && (
         <p role="alert" className="text-red-700">
@@ -34,7 +29,7 @@ export default function CartPage() {
       )}
 
       {lines.length > 0 && !isPending && !error && (
-        <>
+        <div className="grid items-start gap-4 lg:grid-cols-[1fr_20rem]">
           <ul className="space-y-3">
             {lines.map((line) => (
               <li key={line.variantId} className="flex gap-4 rounded-xl bg-white p-3 shadow-sm">
@@ -85,25 +80,26 @@ export default function CartPage() {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-col items-end gap-3">
+          <section className="rounded-xl bg-white p-5 shadow-sm lg:sticky lg:top-4">
+            <h2 className="mb-3 text-lg font-bold">Tóm tắt đơn hàng</h2>
             {hasProblem ? (
               <p className="text-red-700">Hãy sửa hoặc xóa các món đang báo đỏ để đặt hàng.</p>
             ) : (
               <>
-                <p className="text-lg">
-                  Tổng tiền:{' '}
-                  <span className="text-2xl font-semibold text-brand-dark">{formatPrice(total)}</span>
+                <p className="flex items-baseline justify-between">
+                  Tổng tiền
+                  <span className="text-2xl font-bold text-brand-vivid">{formatPrice(total)}</span>
                 </p>
-                <Link
-                  to="/checkout"
-                  className="btn-primary px-6 py-2.5"
-                >
+                <Link to="/checkout" className="btn-primary mt-4 w-full px-6 py-3">
                   Đặt hàng
                 </Link>
               </>
             )}
-          </div>
-        </>
+            <Link to="/products" className="btn-secondary mt-3 w-full px-6 py-2.5">
+              Mua thêm
+            </Link>
+          </section>
+        </div>
       )}
     </>
   )
