@@ -24,7 +24,7 @@ Quản trị viên làm được mọi việc của Nhân viên. Mục 3 áp d�
 | KH04 | Đăng ký tài khoản | Không | Nhập họ tên, email và mật khẩu từ 8 ký tự. Mỗi email chỉ đăng ký được một tài khoản. Đăng ký xong thì hỏi có lưu tài khoản, mật khẩu trên máy này không. Đăng nhập bằng Google lần đầu thì tự có tài khoản khách |
 | KH05 | Đăng nhập, đăng xuất | | Nhân viên và Quản trị viên cũng dùng chức năng này. Nhập sai mật khẩu 5 lần thì bị khóa 5 phút. Mỗi lần đăng nhập có hạn 8 giờ. Tích "Nhớ tài khoản" thì lần sau điền sẵn email; mật khẩu do trình duyệt hỏi lưu và tự điền, web không tự lưu. Khách đăng nhập được bằng Google; email đã có tài khoản thì nhập mật khẩu một lần để liên kết. Nhân viên và Quản trị viên không dùng được Google |
 | KH06 | Quản lý giỏ hàng | Không | Thêm sản phẩm theo phân loại đã chọn, đổi số lượng, xóa. Giỏ lưu trên trình duyệt, mỗi tài khoản một giỏ riêng. Món chọn lúc chưa đăng nhập được gộp vào giỏ của khách khi đăng nhập. Nhân viên và Quản trị viên không có giỏ hàng |
-| KH07 | Đặt hàng COD | Có | Nhập thông tin nhận hàng và đặt đơn, trả tiền khi nhận |
+| KH07 | Đặt hàng COD | Có | Đặt các món trong giỏ, hoặc bấm "Mua ngay" ở trang chi tiết để chỉ đặt món đang xem. Nhập thông tin nhận hàng, trả tiền khi nhận |
 | KH08 | Theo dõi đơn hàng | Có | Xem danh sách, chi tiết và trạng thái đơn của chính mình |
 | KH09 | Hủy đơn hàng | Có | Hủy được đơn của mình tới trước khi "Đang giao" |
 | KH10 | Hỏi chatbot về sản phẩm | Không | Nhận gợi ý sản phẩm, giá và tồn kho lấy từ database |
@@ -87,15 +87,15 @@ Cần có QT02 vì nhân viên không thể tự đăng ký.
 
 ### KH07. Đặt hàng COD
 
-**Điều kiện:** đã đăng nhập, giỏ có ít nhất một sản phẩm.
+**Điều kiện:** đã đăng nhập, giỏ có ít nhất một sản phẩm hoặc khách bấm "Mua ngay".
 
 **Các bước:**
-1. Khách mở trang đặt hàng.
+1. Khách mở trang đặt hàng từ giỏ, hoặc bấm "Mua ngay" ở trang chi tiết sản phẩm.
 2. Hệ thống hiện sản phẩm, phân loại và tổng tiền theo giá hiện tại trong database.
 3. Khách chọn một địa chỉ trong sổ (địa chỉ mặc định được chọn sẵn) hoặc nhập địa chỉ mới, thêm ghi chú (nếu có) rồi bấm "Đặt hàng". Địa chỉ mới được lưu vào sổ nếu khách để tích "Lưu vào sổ địa chỉ".
 4. Hệ thống kiểm tra lại dữ liệu và tồn kho, rồi tự tính tổng tiền.
 5. Hệ thống tạo đơn "Chờ xác nhận", lưu giá lúc mua, trừ tồn kho.
-6. Hệ thống hiện mã đơn và xóa giỏ hàng.
+6. Hệ thống hiện mã đơn và xóa giỏ hàng. Đơn "Mua ngay" thì giỏ hàng giữ nguyên.
 
 **Trường hợp khác:**
 - Chưa đăng nhập: chuyển tới trang đăng nhập, giỏ hàng vẫn còn.
