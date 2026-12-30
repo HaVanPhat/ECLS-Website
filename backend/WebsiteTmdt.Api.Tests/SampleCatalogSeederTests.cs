@@ -20,7 +20,7 @@ public class SampleCatalogSeederTests : IClassFixture<ApiFactory>
     }
 
     [Fact]
-    public async Task Seed_Twice_AddsFiveCategoriesAndTwentyProductsOnce()
+    public async Task Seed_Twice_AddsFiveCategoriesAndTenProductsOnce()
     {
         await using var db = _database.CreateContext();
         await using var transaction = await db.Database.BeginTransactionAsync();
@@ -35,7 +35,7 @@ public class SampleCatalogSeederTests : IClassFixture<ApiFactory>
         await SeedAsync(db);
 
         Assert.Equal(categoryCount + 5, await db.Categories.CountAsync());
-        Assert.Equal(productCount + 20, await db.Products.CountAsync());
+        Assert.Equal(productCount + 10, await db.Products.CountAsync());
         Assert.True(await db.Categories.AnyAsync(c => c.Id == oldCategory.Id));
     }
 
@@ -51,7 +51,7 @@ public class SampleCatalogSeederTests : IClassFixture<ApiFactory>
             .Where(p => p.Category.Name.EndsWith("(mẫu)"))
             .Select(p => p.ImageUrl)
             .ToListAsync();
-        Assert.Equal(20, imageUrls.Distinct().Count());
+        Assert.Equal(10, imageUrls.Distinct().Count());
         var client = _factory.CreateClient();
         foreach (var imageUrl in imageUrls)
         {
@@ -93,7 +93,7 @@ public class SampleCatalogSeederTests : IClassFixture<ApiFactory>
 
         await SeedAsync(db);
 
-        Assert.Equal(4, await db.Products.CountAsync(p => p.CategoryId == category.Id));
+        Assert.Equal(2, await db.Products.CountAsync(p => p.CategoryId == category.Id));
     }
 
     private async Task SeedAsync(AppDbContext db)

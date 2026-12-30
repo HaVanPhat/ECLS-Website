@@ -21,7 +21,7 @@ export default function CartPage() {
       {lines.length === 0 && (
         <p>
           Giỏ hàng đang trống.{' '}
-          <Link to="/" className="text-brand-dark underline">
+          <Link to="/products" className="text-brand-dark underline">
             Xem sản phẩm
           </Link>
         </p>

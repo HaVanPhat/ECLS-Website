@@ -1,12 +1,8 @@
 import { NavLink, useLocation, useMatch } from 'react-router'
 import { useIsAdmin, useIsStaff } from '../authStore.ts'
 import { useUnseenTaskCount } from '../useUnseenTaskCount.ts'
+import ShopNav from './ShopNav.tsx'
 import UnseenBadge from './UnseenBadge.tsx'
-
-const shopMenu = [
-  { to: '/', label: 'Sản phẩm' },
-  { to: '/about', label: 'Giới thiệu' },
-]
 
 const adminMenu = [
   { to: '/admin/orders', label: 'Đơn hàng' },
@@ -26,7 +22,7 @@ const profileMenu = [
 // Nhân viên thấy mọi mục, trừ Doanh thu.
 const staffMenu = adminMenu.filter((item) => item.to !== '/admin/revenue')
 
-// Thanh menu xanh dưới header, đổi theo trang đang mở: mua hàng, quản trị hoặc trang cá nhân.
+// Thanh menu dưới header, đổi theo trang đang mở: quản trị, trang cá nhân, còn lại là danh mục sản phẩm.
 export default function MainNav() {
   const { pathname } = useLocation()
   const isStaff = useIsStaff()
@@ -42,8 +38,8 @@ export default function MainNav() {
     ...(isAdmin ? [{ to: `/admin/accounts/${accountId}/settings`, label: 'Cài đặt' }] : []),
   ]
 
-  let menu = shopMenu
-  let menuName = 'Menu chính'
+  let menu
+  let menuName
   if (pathname.startsWith('/profile')) {
     menu = profileMenu
     menuName = 'Menu trang cá nhân'
@@ -53,12 +49,14 @@ export default function MainNav() {
   } else if (isAdminPage) {
     menu = managementMenu
     menuName = 'Menu quản trị'
+  } else {
+    return <ShopNav />
   }
 
   return (
-    <nav aria-label={menuName} className="flow-root bg-brand text-white">
+    <nav aria-label={menuName} className="flow-root bg-white shadow-sm">
       {/* overflow-x-auto cắt mọi thứ nằm ngoài khung. Nới khung lên trên 8px để số ở góc mục Công việc không bị cắt.
-          flow-root ở thẻ nav giữ cho thanh xanh không cao lên theo. */}
+          flow-root ở thẻ nav giữ cho thanh menu không cao lên theo. */}
       <div className="mx-auto -mt-2 flex max-w-6xl overflow-x-auto px-4 pt-2">
         {/* NavLink tự biết mình có đang là trang hiện tại không.
             Mục đang chọn chỉ thêm gạch chân, không in đậm, vì chữ đậm rộng hơn sẽ đẩy các mục bên cạnh. */}
@@ -70,7 +68,7 @@ export default function MainNav() {
             end={item.label === 'Thông tin'}
             // Chỉ mục Công việc có relative, nhờ vậy số ở góc luôn nằm trên nền của mục bên cạnh.
             className={({ isActive }) =>
-              `border-y-4 border-transparent px-4 py-2 whitespace-nowrap hover:bg-brand-dark ${isActive ? 'border-b-white bg-brand-dark' : ''} ${item.to === '/admin/tasks' ? 'relative' : ''}`
+              `border-y-4 border-transparent px-4 py-2 whitespace-nowrap font-medium hover:text-brand-vivid ${isActive ? 'border-b-brand-vivid text-brand-vivid' : ''} ${item.to === '/admin/tasks' ? 'relative' : ''}`
             }
           >
             {item.label}

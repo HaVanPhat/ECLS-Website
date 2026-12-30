@@ -18,7 +18,7 @@ export default function AdminLayout() {
         <title>Không có quyền | ECLS</title>
         <h1 className="mb-4 text-2xl font-bold">Trang này chỉ dành cho nhân viên</h1>
         <Link to="/" className="text-brand-dark underline">
-          Về trang sản phẩm
+          Về trang chủ
         </Link>
       </>
     )

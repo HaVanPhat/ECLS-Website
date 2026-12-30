@@ -4,7 +4,7 @@ using WebsiteTmdt.Api.Services;
 
 namespace WebsiteTmdt.Api.Data;
 
-// Thêm 5 danh mục và 20 sản phẩm mẫu có ảnh. Chỉ gọi ở môi trường Development.
+// Thêm 5 danh mục và 10 sản phẩm mẫu có ảnh. Chỉ gọi ở môi trường Development.
 // Khác SampleDataSeeder ở chỗ: chạy được cả khi database đã có dữ liệu, chỉ thêm chứ không sửa, không xóa.
 public static class SampleCatalogSeeder
 {
@@ -60,15 +60,10 @@ public static class SampleCatalogSeeder
                     CreateProduct("Kẹo lạc (mẫu)", "gói", "keo-lac.jpg", "Kẹo lạc cắt thanh.",
                         CreateVariant("200g", 35_000, 40),
                         CreateVariant("500g", 80_000, 15)),
-                    CreateProduct("Bánh đậu xanh (mẫu)", "hộp", "banh-dau-xanh.jpg", "Bánh đậu xanh cắt viên vuông, đóng hộp giấy.",
-                        CreateVariant("200g", 45_000, 35),
-                        CreateVariant("400g", 85_000, 18)),
                     CreateProduct("Bánh quy bơ (mẫu)", "hộp", "banh-quy-bo.jpg", "Bánh quy bơ hình tròn.",
-                        CreateVariant("300g", 65_000, 22)),
-                    CreateProduct("Ô mai mơ (mẫu)", "lọ", "o-mai-mo.jpg", "Ô mai mơ đựng trong lọ có nắp.",
-                        CreateVariant("250g", 55_000, 28),
+                        CreateVariant("300g", 65_000, 22),
                         // Một phân loại hết hàng để thử giao diện chọn phân loại.
-                        CreateVariant("500g", 100_000, 0))
+                        CreateVariant("600g", 120_000, 0))
                 ]
             },
             new Category
@@ -80,13 +75,7 @@ public static class SampleCatalogSeeder
                         CreateVariant("250ml", 25_000, 60),
                         CreateVariant("500ml", 45_000, 30)),
                     CreateProduct("Muối vừng (mẫu)", "lọ", "muoi-vung.jpg", "Vừng rang trộn muối, đựng trong lọ.",
-                        CreateVariant("200g", 30_000, 45)),
-                    CreateProduct("Hạt tiêu đen (mẫu)", "gói", "hat-tieu-den.jpg", "Hạt tiêu đen khô, chưa xay.",
-                        CreateVariant("100g", 35_000, 50),
-                        CreateVariant("500g", 160_000, 12)),
-                    CreateProduct("Bột nghệ (mẫu)", "gói", "bot-nghe.jpg", "Nghệ sấy khô, xay thành bột.",
-                        CreateVariant("100g", 30_000, 38),
-                        CreateVariant("300g", 82_000, 16))
+                        CreateVariant("200g", 30_000, 45))
                 ]
             },
             new Category
@@ -97,15 +86,9 @@ public static class SampleCatalogSeeder
                     CreateProduct("Cà phê rang xay (mẫu)", "gói", "ca-phe-rang-xay.jpg", "Cà phê rang xay, dùng để pha phin.",
                         CreateVariant("250g", 75_000, 32),
                         CreateVariant("500g", 140_000, 20)),
-                    CreateProduct("Trà hoa cúc (mẫu)", "hộp", "tra-hoa-cuc.jpg", "Hoa cúc sấy khô nguyên bông để pha trà.",
-                        CreateVariant("50g", 60_000, 26),
-                        CreateVariant("100g", 110_000, 14)),
                     CreateProduct("Nước ép cam (mẫu)", "chai", "nuoc-ep-cam.jpg", "Nước ép cam đóng chai.",
                         CreateVariant("330ml", 28_000, 48),
-                        CreateVariant("1 lít", 70_000, 20)),
-                    CreateProduct("Sữa đậu nành (mẫu)", "chai", "sua-dau-nanh.jpg", "Sữa đậu nành đóng chai.",
-                        CreateVariant("330ml", 15_000, 55),
-                        CreateVariant("1 lít", 38_000, 24))
+                        CreateVariant("1 lít", 70_000, 20))
                 ]
             },
             new Category
@@ -116,13 +99,8 @@ public static class SampleCatalogSeeder
                     CreateProduct("Giỏ mây tre (mẫu)", "chiếc", "gio-may-tre.jpg", "Giỏ đan bằng mây tre, có quai xách.",
                         CreateVariant("Nhỏ", 120_000, 15),
                         CreateVariant("Lớn", 190_000, 8)),
-                    CreateProduct("Nón lá (mẫu)", "chiếc", "non-la.jpg", "Nón lá có quai vải.",
-                        CreateVariant("Mặc định", 60_000, 30)),
                     CreateProduct("Khăn thổ cẩm (mẫu)", "chiếc", "khan-tho-cam.jpg", "Khăn dệt họa tiết thổ cẩm, có tua ở viền.",
-                        CreateVariant("Mặc định", 180_000, 12)),
-                    CreateProduct("Bình gốm hoa sen (mẫu)", "chiếc", "binh-gom.jpg", "Bình gốm vẽ hoa sen màu xanh lam. Không kèm hoa.",
-                        CreateVariant("Cao 20cm", 250_000, 10),
-                        CreateVariant("Cao 30cm", 420_000, 5))
+                        CreateVariant("Mặc định", 180_000, 12))
                 ]
             },
             new Category
@@ -134,12 +112,6 @@ public static class SampleCatalogSeeder
                         CreateVariant("20 x 15 x 10 cm", 4_000, 300),
                         CreateVariant("30 x 20 x 15 cm", 8_000, 200),
                         CreateVariant("40 x 30 x 20 cm", 14_000, 120)),
-                    CreateProduct("Băng keo trong (mẫu)", "cuộn", "bang-keo-trong.jpg", "Băng keo trong để dán thùng hàng.",
-                        CreateVariant("100m", 18_000, 90),
-                        CreateVariant("200m", 32_000, 60)),
-                    CreateProduct("Cuộn xốp bóng khí (mẫu)", "cuộn", "cuon-xop-bong-khi.jpg", "Màng xốp có bóng khí, dùng để bọc hàng dễ vỡ.",
-                        CreateVariant("Khổ 40cm", 95_000, 25),
-                        CreateVariant("Khổ 60cm", 140_000, 15)),
                     CreateProduct("Túi giấy kraft (mẫu)", "chiếc", "tui-giay-kraft.jpg", "Túi giấy kraft màu nâu, có quai.",
                         CreateVariant("Nhỏ", 3_000, 250),
                         CreateVariant("Lớn", 5_000, 180))

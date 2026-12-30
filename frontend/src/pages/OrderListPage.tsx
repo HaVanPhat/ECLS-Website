@@ -39,7 +39,7 @@ export default function OrderListPage() {
       {ordersQuery.data?.items.length === 0 && (
         <p>
           Không có đơn hàng nào.{' '}
-          <Link to="/" className="text-brand-dark underline">
+          <Link to="/products" className="text-brand-dark underline">
             Xem sản phẩm
           </Link>
         </p>

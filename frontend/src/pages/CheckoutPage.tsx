@@ -97,7 +97,7 @@ export default function CheckoutPage() {
           Xem đơn hàng
         </Link>
         <p>
-          <Link to="/" className="text-brand-dark underline">
+          <Link to="/products" className="text-brand-dark underline">
             Tiếp tục xem sản phẩm
           </Link>
         </p>
@@ -117,7 +117,7 @@ export default function CheckoutPage() {
     return (
       <p>
         Giỏ hàng đang trống.{' '}
-        <Link to="/" className="text-brand-dark underline">
+        <Link to="/products" className="text-brand-dark underline">
           Xem sản phẩm
         </Link>
       </p>

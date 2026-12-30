@@ -16,6 +16,7 @@ import AdminTaskPage from './pages/admin/AdminTaskPage.tsx'
 import AddressListPage from './pages/AddressListPage.tsx'
 import CartPage from './pages/CartPage.tsx'
 import CheckoutPage from './pages/CheckoutPage.tsx'
+import HomePage from './pages/HomePage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
 import OrderDetailPage from './pages/OrderDetailPage.tsx'
@@ -31,7 +32,8 @@ export const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <ProductListPage /> },
+      { path: '/', element: <HomePage /> },
+      { path: '/products', element: <ProductListPage /> },
       { path: '/about', element: <AboutPage /> },
       { path: '/products/:id', element: <ProductDetailPage /> },
       { path: '/cart', element: <CartPage /> },
