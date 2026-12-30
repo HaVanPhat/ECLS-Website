@@ -62,7 +62,7 @@ export default function ProductDetailPage() {
   return (
     <>
       <title>{`${product.name} | ECLS`}</title>
-      <div className="grid gap-6 rounded-lg bg-white p-4 shadow-sm md:grid-cols-2 md:p-6">
+      <div className="grid gap-6 rounded-xl bg-white p-4 shadow-sm md:grid-cols-2 md:p-6">
         <ProductImage imageUrl={product.imageUrl} name={product.name} />
 
         <div>
@@ -117,7 +117,7 @@ export default function ProductDetailPage() {
                 type="button"
                 disabled={quantity > maxQuantity}
                 onClick={addToCart}
-                className="mt-4 w-full cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+                className="btn-primary mt-4 w-full px-6 py-2.5"
               >
                 Thêm vào giỏ
               </button>

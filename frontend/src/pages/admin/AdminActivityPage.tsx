@@ -45,7 +45,7 @@ export default function AdminActivityPage() {
   return (
     <>
       <title>Lịch sử hoạt động | ECLS</title>
-      <AdminPageHeader title="Lịch sử hoạt động" />
+      <AdminPageHeader title="Lịch sử hoạt động" icon="history" />
 
       <DateRangeFilter from={filter.from} to={filter.to} />
       <AdminFilter selects={filterSelects} searchLabel="Tìm người dùng theo email hoặc họ tên" />
@@ -60,9 +60,9 @@ export default function AdminActivityPage() {
 
       {activitiesQuery.data && activitiesQuery.data.items.length > 0 && (
         <>
-          <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
             <table className="w-full text-left">
-              <thead className="border-b border-gray-200 bg-gray-50 text-sm whitespace-nowrap">
+              <thead className="border-b border-blue-100 bg-blue-50 text-sm text-brand-dark whitespace-nowrap">
                 <tr>
                   <th className="px-4 py-3">Thời gian</th>
                   <th className="px-4 py-3">Người dùng</th>

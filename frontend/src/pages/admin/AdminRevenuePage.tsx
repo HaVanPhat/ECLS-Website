@@ -26,6 +26,7 @@ export default function AdminRevenuePage() {
       <title>Doanh thu | ECLS</title>
       <AdminPageHeader
         title="Doanh thu"
+        icon="revenue"
         description="Tiền hàng của các đơn đã hoàn thành, tính theo ngày hoàn thành đơn."
       />
       <DateRangeFilter from={from} to={to} />
@@ -40,13 +41,13 @@ export default function AdminRevenuePage() {
       {report && (
         <div className="space-y-4">
           <dl className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg bg-white p-4 shadow-sm">
-              <dt className="text-gray-600">Tổng doanh thu</dt>
+            <div className="rounded-xl bg-linear-to-r from-brand-vivid to-brand p-5 text-white shadow-sm">
+              <dt>Tổng doanh thu</dt>
               <dd className="text-3xl font-bold wrap-anywhere">{formatPrice(report.totalRevenue)}</dd>
             </div>
-            <div className="rounded-lg bg-white p-4 shadow-sm">
+            <div className="rounded-xl bg-white p-5 shadow-sm">
               <dt className="text-gray-600">Số đơn hoàn thành</dt>
-              <dd className="text-3xl font-bold">{report.orderCount}</dd>
+              <dd className="text-3xl font-bold text-brand-vivid">{report.orderCount}</dd>
             </div>
           </dl>
 
@@ -55,10 +56,10 @@ export default function AdminRevenuePage() {
           {daysWithOrders.length === 0 ? (
             <p>Không có đơn nào hoàn thành trong khoảng ngày này.</p>
           ) : (
-            <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+            <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
               <table className="w-full text-left whitespace-nowrap">
                 <caption className="px-4 py-3 text-left text-sm text-gray-600">Chỉ liệt kê những ngày có đơn.</caption>
-                <thead className="border-y border-gray-200 bg-gray-50 text-sm">
+                <thead className="border-y border-blue-100 bg-blue-50 text-sm text-brand-dark">
                   <tr>
                     <th className="px-4 py-3">Ngày</th>
                     <th className="px-4 py-3 text-right">Số đơn</th>

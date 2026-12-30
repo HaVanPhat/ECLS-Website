@@ -50,7 +50,7 @@ export default function OrderDetailPage() {
       {order.cancelReason && <p className="mb-4 wrap-anywhere">Lý do hủy: {order.cancelReason}</p>}
 
       <div className="mb-6 grid items-start gap-6 md:grid-cols-2">
-        <section className="rounded-lg bg-white p-4 shadow-sm md:p-6">
+        <section className="rounded-xl bg-white p-4 shadow-sm md:p-6">
           <h2 className="mb-3 text-lg font-semibold">Sản phẩm đã đặt</h2>
           <ul className="space-y-3">
             {order.items.map((item) => (
@@ -71,7 +71,7 @@ export default function OrderDetailPage() {
           </p>
         </section>
 
-        <section className="space-y-1 rounded-lg bg-white p-4 wrap-anywhere shadow-sm md:p-6">
+        <section className="space-y-1 rounded-xl bg-white p-4 wrap-anywhere shadow-sm md:p-6">
           <h2 className="mb-3 text-lg font-semibold">Thông tin nhận hàng</h2>
           <p>Người nhận: {order.receiverName}</p>
           <p>Số điện thoại: {order.receiverPhone}</p>

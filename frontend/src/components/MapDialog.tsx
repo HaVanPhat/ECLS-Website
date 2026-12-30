@@ -56,14 +56,14 @@ export default function MapDialog({ ref, isOpen, draft, onPinChange, onConfirm, 
                 onConfirm()
                 ref.current?.close()
               }}
-              className="cursor-pointer rounded-md bg-brand px-6 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-default disabled:opacity-60"
+              className="btn-primary px-6 py-2"
             >
               OK
             </button>
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              className="cursor-pointer rounded-md border border-gray-300 px-6 py-2 hover:bg-gray-50"
+              className="btn-secondary px-6 py-2"
             >
               Thoát
             </button>

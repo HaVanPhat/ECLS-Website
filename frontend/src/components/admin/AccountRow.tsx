@@ -37,7 +37,11 @@ export default function AccountRow({ account, canManage, onDone }: AccountRowPro
         <td className="px-4 py-3">{roleLabels[account.role]}</td>
         <td className="px-4 py-3">{formatDateTime(account.createdAt)}</td>
         <td className="px-4 py-3">
-          {account.status === 'Locked' ? <span className="font-medium text-red-700">Đã khóa</span> : 'Đang hoạt động'}
+          <span
+            className={`rounded-full px-3 py-1 text-sm font-medium ${account.status === 'Locked' ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}`}
+          >
+            {account.status === 'Locked' ? 'Đã khóa' : 'Đang hoạt động'}
+          </span>
         </td>
         {canManage && (
           <td className="px-4 py-3">
@@ -49,7 +53,7 @@ export default function AccountRow({ account, canManage, onDone }: AccountRowPro
                   aria-label={`${actionLabels[action]}: ${account.fullName}`}
                   aria-expanded={confirming === action}
                   onClick={() => setConfirming(action)}
-                  className="cursor-pointer rounded-md border border-gray-300 px-3 py-2 hover:border-brand"
+                  className="btn-secondary px-3 py-2"
                 >
                   {actionLabels[action]}
                 </button>

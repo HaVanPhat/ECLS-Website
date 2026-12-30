@@ -55,7 +55,13 @@ export default function ProductRow({ product, onDone }: ProductRowProps) {
           <span className="font-semibold text-red-700">Hết hàng</span>
         )}
       </td>
-      <td className="px-4 py-3 whitespace-nowrap">{product.isHidden ? 'Đang ẩn' : 'Đang bán'}</td>
+      <td className="px-4 py-3 whitespace-nowrap">
+        <span
+          className={`rounded-full px-3 py-1 text-sm font-medium ${product.isHidden ? 'bg-gray-200 text-gray-800' : 'bg-green-100 text-green-800'}`}
+        >
+          {product.isHidden ? 'Đang ẩn' : 'Đang bán'}
+        </span>
+      </td>
       <td className="px-4 py-3">
         <div className="flex min-w-40 flex-wrap items-center gap-2 text-sm">
           <button
@@ -63,7 +69,7 @@ export default function ProductRow({ product, onDone }: ProductRowProps) {
             aria-label={`${product.isHidden ? 'Hiện' : 'Ẩn'}: ${product.name}`}
             disabled={toggle.isPending}
             onClick={() => toggle.mutate()}
-            className="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 hover:border-brand disabled:cursor-default disabled:opacity-60"
+            className="btn-secondary px-3 py-2"
           >
             {product.isHidden ? 'Hiện' : 'Ẩn'}
           </button>

@@ -64,22 +64,22 @@ export default function AdminAccountPage() {
   return (
     <>
       <title>Quản lý tài khoản | ECLS</title>
-      <AdminPageHeader title="Tài khoản">
-        {canManage &&
-          (isAdding ? (
-            <StaffForm onCreated={handleCreated} onClose={() => setIsAdding(false)} />
-          ) : (
-            <button
-              type="button"
-              onClick={openForm}
-              className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
-            >
+      <AdminPageHeader
+        title="Tài khoản"
+        icon="accounts"
+        action={
+          canManage &&
+          !isAdding && (
+            <button type="button" onClick={openForm} className="btn-light px-6 py-2.5">
               Thêm nhân viên
             </button>
-          ))}
+          )
+        }
+      >
+        {isAdding && <StaffForm onCreated={handleCreated} onClose={() => setIsAdding(false)} />}
       </AdminPageHeader>
       {notice && (
-        <p role="status" className="mb-4 rounded-lg bg-white p-4 wrap-anywhere shadow-sm">
+        <p role="status" className="mb-4 rounded-xl bg-white p-4 wrap-anywhere shadow-sm">
           {notice}
         </p>
       )}
@@ -96,9 +96,9 @@ export default function AdminAccountPage() {
 
       {accountsQuery.data && accountsQuery.data.items.length > 0 && (
         <>
-          <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
             <table className="w-full text-left whitespace-nowrap">
-              <thead className="border-b border-gray-200 bg-gray-50 text-sm">
+              <thead className="border-b border-blue-100 bg-blue-50 text-sm text-brand-dark">
                 <tr>
                   <th className="px-4 py-3">Tài khoản</th>
                   <th className="px-4 py-3">Vai trò</th>

@@ -58,19 +58,19 @@ export default function AdminTaskPage() {
   return (
     <>
       <title>Công việc | ECLS</title>
-      <AdminPageHeader title="Công việc">
-        {isAdmin &&
-          (editing === 'new' ? (
-            <WorkTaskForm onClose={closeForm} />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setEditing('new')}
-              className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
-            >
+      <AdminPageHeader
+        title="Công việc"
+        icon="check"
+        action={
+          isAdmin &&
+          editing !== 'new' && (
+            <button type="button" onClick={() => setEditing('new')} className="btn-light px-6 py-2.5">
               Giao việc
             </button>
-          ))}
+          )
+        }
+      >
+        {editing === 'new' && <WorkTaskForm onClose={closeForm} />}
       </AdminPageHeader>
       <AdminFilter selects={isAdmin ? [assigneeFilter, stateFilter] : [scopeFilter, stateFilter]} />
 

@@ -26,7 +26,7 @@ export default function PromoBanners() {
   ]
 
   return (
-    <section className="relative z-10 mt-4 grid gap-3 md:-mt-10 md:grid-cols-3">
+    <section className="mt-4 grid gap-3 md:grid-cols-3">
       <Link
         to={drinks ? categoryUrl(drinks.id) : '/products'}
         className="group relative flex min-h-56 flex-col items-start justify-center overflow-hidden rounded-2xl p-6 text-white shadow-lg md:col-span-2 md:p-9"

@@ -5,7 +5,7 @@ export default function AboutPage() {
     <>
       <title>Giới thiệu | ECLS</title>
       <h1 className="mb-4 text-2xl font-bold">Giới thiệu</h1>
-      <div className="space-y-6 rounded-lg bg-white p-4 shadow-sm md:p-6">
+      <div className="space-y-6 rounded-xl bg-white p-4 shadow-sm md:p-6">
         {/* Logo đầy đủ, để ở cỡ lớn thì mới đọc được chữ quanh viền. */}
         <img
           src="/logo-day-du.svg"

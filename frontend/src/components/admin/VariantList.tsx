@@ -7,7 +7,7 @@ type VariantListProps = {
   product: AdminProductDetail
 }
 
-const buttonClass = 'cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-2 hover:border-brand'
+const buttonClass = 'btn-secondary px-3 py-2'
 
 export default function VariantList({ product }: VariantListProps) {
   // Mỗi lúc chỉ mở một form: 'new' là thêm mới, số là mã phân loại đang sửa, null là không mở.
@@ -15,7 +15,7 @@ export default function VariantList({ product }: VariantListProps) {
   const closeForm = () => setEditing(null)
 
   return (
-    <section className="rounded-lg bg-white p-4 shadow-sm md:p-6">
+    <section className="rounded-xl bg-white p-4 shadow-sm md:p-6">
       <h2 className="mb-3 text-lg font-semibold">Phân loại, giá và tồn kho</h2>
       <ul className="mb-3 space-y-3">
         {product.variants.map((variant) =>
@@ -24,7 +24,7 @@ export default function VariantList({ product }: VariantListProps) {
               <VariantForm productId={product.id} variant={variant} onClose={closeForm} />
             </li>
           ) : (
-            <li key={variant.id} className="flex items-center gap-3 rounded-md border border-gray-200 p-3">
+            <li key={variant.id} className="flex items-center gap-3 rounded-lg border border-gray-200 p-3">
               <div className="mr-auto">
                 <p className="font-semibold wrap-anywhere">
                   {variant.name}

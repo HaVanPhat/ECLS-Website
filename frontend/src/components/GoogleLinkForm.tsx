@@ -44,7 +44,7 @@ export default function GoogleLinkForm({ idToken, onCancel }: GoogleLinkFormProp
         <button
           type="submit"
           disabled={isSubmitting}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:opacity-60"
+          className="btn-primary px-4 py-2"
         >
           {isSubmitting ? 'Đang liên kết...' : 'Liên kết và đăng nhập'}
         </button>

@@ -51,14 +51,14 @@ export default function ProductImageForm({ product }: ProductImageFormProps) {
   }
 
   return (
-    <section className="rounded-lg bg-white p-4 shadow-sm md:p-6">
+    <section className="rounded-xl bg-white p-4 shadow-sm md:p-6">
       <h2 className="mb-3 text-lg font-semibold">Ảnh sản phẩm</h2>
       <div className="max-w-80">
         <ProductImage imageUrl={product.imageUrl} name={product.name} />
       </div>
       {/* Ô chọn file nằm ẩn trong label, bấm vào chữ là mở được. Vẫn dùng được bằng bàn phím. */}
       <div className="mt-3 flex flex-wrap gap-3">
-        <label className="cursor-pointer rounded-md border border-brand px-4 py-2 text-brand-dark focus-within:outline-2 hover:bg-brand-light">
+        <label className="btn-secondary px-4 py-2 focus-within:outline-2">
           {upload.isPending ? 'Đang tải ảnh lên...' : product.imageUrl ? 'Đổi ảnh' : 'Chọn ảnh'}
           <input
             type="file"
@@ -72,7 +72,7 @@ export default function ProductImageForm({ product }: ProductImageFormProps) {
           type="button"
           disabled={upload.isPending}
           onClick={() => upload.mutate('clipboard')}
-          className="cursor-pointer rounded-md border border-brand px-4 py-2 text-brand-dark hover:bg-brand-light disabled:cursor-default disabled:opacity-60"
+          className="btn-secondary px-4 py-2"
         >
           Dán ảnh
         </button>

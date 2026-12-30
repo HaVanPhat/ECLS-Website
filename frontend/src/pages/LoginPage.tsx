@@ -46,7 +46,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-lg bg-white p-6 shadow-sm">
+    <div className="mx-auto max-w-md rounded-xl bg-white p-6 shadow-sm">
       <title>Đăng nhập | ECLS</title>
       <h1 className="mb-4 text-2xl font-bold">Đăng nhập</h1>
 
@@ -82,7 +82,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark disabled:opacity-60"
+          className="btn-primary w-full px-6 py-2.5"
         >
           {isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập'}
         </button>

@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router'
 import { getAccount } from '../../api.ts'
 import { useAuthStore } from '../../authStore.ts'
 import AccountSettings from '../../components/admin/AccountSettings.tsx'
+import PageBanner from '../../components/PageBanner.tsx'
 import ProfileInfo from '../../components/ProfileInfo.tsx'
 import { formatDateOnly } from '../../format.ts'
 
@@ -32,9 +33,14 @@ export default function AdminAccountDetailPage({ section }: AdminAccountDetailPa
       <Link to="/admin/accounts" className="text-brand-dark underline">
         Về danh sách tài khoản
       </Link>
-      <h1 className="mt-3 mb-4 text-2xl font-bold wrap-anywhere">
-        {section === 'info' ? 'Trang cá nhân' : `Cài đặt tài khoản ${account?.fullName ?? ''}`}
-      </h1>
+      <div className="mt-3">
+        {/* Mục Thông tin đã có dải xanh chứa ảnh và tên, nên tiêu đề chỉ để trình đọc màn hình đọc. */}
+        {section === 'info' ? (
+          <h1 className="sr-only">Trang cá nhân</h1>
+        ) : (
+          <PageBanner title={`Cài đặt tài khoản ${account?.fullName ?? ''}`} icon="settings" />
+        )}
+      </div>
 
       {accountQuery.isPending && <p>Đang tải tài khoản...</p>}
       {accountQuery.isError && (

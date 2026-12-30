@@ -28,18 +28,18 @@ export default function AdminCategoryPage() {
   return (
     <>
       <title>Quản lý danh mục | ECLS</title>
-      <AdminPageHeader title="Danh mục">
-        {editing === 'new' ? (
-          <CategoryForm onClose={closeForm} />
-        ) : (
-          <button
-            type="button"
-            onClick={openNewForm}
-            className="cursor-pointer rounded-md bg-brand px-6 py-3 font-medium text-white hover:bg-brand-dark"
-          >
-            Thêm danh mục
-          </button>
-        )}
+      <AdminPageHeader
+        title="Danh mục"
+        icon="tags"
+        action={
+          editing !== 'new' && (
+            <button type="button" onClick={openNewForm} className="btn-light px-6 py-2.5">
+              Thêm danh mục
+            </button>
+          )
+        }
+      >
+        {editing === 'new' && <CategoryForm onClose={closeForm} />}
       </AdminPageHeader>
 
       <AdminFilter selects={[]} searchLabel="Tìm theo tên danh mục" />

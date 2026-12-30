@@ -6,7 +6,7 @@ type PriceRangeFilterProps = {
   maxPrice: string
 }
 
-const inputClass = 'w-40 rounded-md border border-gray-300 bg-white px-3 py-2'
+const inputClass = 'w-40 rounded-lg border border-gray-300 bg-white px-3 py-2'
 
 // Hai ô giá, được bỏ trống một đầu. Khoảng giá nằm trên địa chỉ giống các bộ lọc khác.
 export default function PriceRangeFilter({ minPrice, maxPrice }: PriceRangeFilterProps) {
@@ -31,7 +31,7 @@ export default function PriceRangeFilter({ minPrice, maxPrice }: PriceRangeFilte
 
   return (
     // Đổi key thì React tạo lại form, nhờ vậy bấm "Bỏ lọc giá" là hai ô cũng trống theo.
-    <form key={`${minPrice}_${maxPrice}`} onSubmit={handleSubmit} className="mb-4 flex flex-wrap items-end gap-3">
+    <form key={`${minPrice}_${maxPrice}`} onSubmit={handleSubmit} className="mb-4 flex flex-wrap items-end gap-3 rounded-xl bg-white p-3 shadow-sm">
       <label>
         <span className="mb-1 block text-sm">Giá từ (đ)</span>
         <input type="number" name="minPrice" defaultValue={minPrice} min={0} max={1_000_000_000} className={inputClass} />
@@ -40,14 +40,14 @@ export default function PriceRangeFilter({ minPrice, maxPrice }: PriceRangeFilte
         <span className="mb-1 block text-sm">Đến (đ)</span>
         <input type="number" name="maxPrice" defaultValue={maxPrice} min={0} max={1_000_000_000} className={inputClass} />
       </label>
-      <button type="submit" className="cursor-pointer rounded-md border border-brand bg-brand px-4 py-2 text-white hover:bg-brand-dark">
+      <button type="submit" className="btn-primary px-4 py-2">
         Lọc giá
       </button>
       {(minPrice || maxPrice) && (
         <button
           type="button"
           onClick={() => applyRange('', '')}
-          className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 hover:border-brand"
+          className="btn-secondary px-4 py-2"
         >
           Bỏ lọc giá
         </button>

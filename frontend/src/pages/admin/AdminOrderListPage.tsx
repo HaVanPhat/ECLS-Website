@@ -29,7 +29,7 @@ export default function AdminOrderListPage() {
   return (
     <>
       <title>Quản lý đơn hàng | ECLS</title>
-      <AdminPageHeader title="Đơn hàng" />
+      <AdminPageHeader title="Đơn hàng" icon="orders" />
       <AdminFilter
         selects={[
           { name: 'status', label: 'Lọc theo trạng thái', allLabel: 'Mọi trạng thái', options: statusOptions },
@@ -48,9 +48,9 @@ export default function AdminOrderListPage() {
       {ordersQuery.data && ordersQuery.data.items.length > 0 && (
         <>
           {/* Màn hình hẹp thì kéo ngang bảng, không làm vỡ cả trang. */}
-          <div className="overflow-x-auto rounded-lg bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
             <table className="w-full text-left whitespace-nowrap">
-              <thead className="border-b border-gray-200 bg-gray-50 text-sm">
+              <thead className="border-b border-blue-100 bg-blue-50 text-sm text-brand-dark">
                 <tr>
                   <th className="px-4 py-3">Mã đơn</th>
                   <th className="px-4 py-3">Người nhận</th>
