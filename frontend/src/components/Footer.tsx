@@ -34,7 +34,13 @@ export default function Footer() {
   const isStaff = useIsStaff()
   const columns = [
     ...(isStaff ? staffColumns : customerColumns),
-    { title: 'Về website', links: [{ to: '/about', label: 'Giới thiệu' }] },
+    {
+      title: 'Về website',
+      links: [
+        { to: '/about', label: 'Giới thiệu' },
+        { to: '/documents', label: 'Tài liệu và chính sách' },
+      ],
+    },
   ]
 
   return (
