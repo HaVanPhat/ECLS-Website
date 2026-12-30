@@ -1,6 +1,6 @@
 # Danh sách use case
 
-> Trạng thái: bản 25, cập nhật 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
+> Trạng thái: bản 26, cập nhật 30/12/2026: thêm chi tiết chat riêng và kênh Thông báo (NV09, NV12, QT05). Bản 25, 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
 
 **Use case** là một việc mà người dùng làm được trên hệ thống để đạt một mục đích, ví dụ "Đặt hàng". Nó mô tả người dùng làm gì, chưa nói tới code hay bảng dữ liệu.
 
@@ -219,19 +219,25 @@ Có 3 loại cuộc trò chuyện, đều chỉ gửi tin nhắn văn bản:
 **Mở chat riêng:**
 1. Nhân viên chọn một người trong danh sách nhân viên.
 2. Nếu hai người đã có cuộc trò chuyện thì hệ thống mở lại, chưa có thì tạo mới.
+3. Người kia chỉ thấy cuộc trò chuyện sau khi có tin đầu tiên.
 
 **Tạo nhóm:**
 1. Nhân viên nhập tên nhóm và chọn những người muốn mời.
 2. Hệ thống tạo nhóm, nhóm hiện trong danh sách chat của mọi thành viên.
 3. Người tạo có thể mời thêm người sau đó.
 
-**Tin chưa đọc:** mỗi cuộc trò chuyện hiện số tin chưa đọc, kể cả kênh "Thông báo". Mở ra xem thì số này về 0.
+**Tin chưa đọc:** mỗi cuộc trò chuyện hiện số tin chưa đọc, kể cả kênh "Thông báo". Mở ra xem thì số này về 0. Tin mình gửi không tính.
+
+**Tin mới hiện ngay:** server tự báo cho các thành viên đang mở web, không cần tải lại trang. Lời báo chỉ có mã cuộc trò chuyện, không có nội dung. Trình duyệt phải gọi API để lấy tin, và API kiểm tra quyền lại từ đầu.
 
 **Trường hợp khác:**
 - Rời nhóm hoặc bị xóa khỏi nhóm: không xem được nhóm nữa, tin đã gửi vẫn còn.
 - Người tạo không rời nhóm được, chỉ xóa cả nhóm.
 - Xóa nhóm: hỏi xác nhận trước, vì nhóm và tin nhắn biến mất với mọi thành viên.
 - Không phải thành viên: không xem được tin nhắn, kể cả khi biết địa chỉ của nhóm.
+- Người kia bị khóa hoặc không còn là nhân viên: vẫn xem được tin cũ, không gửi thêm được.
+- Quản trị viên cũng không đọc được chat riêng của người khác.
+- Tin nhắn dài tối đa 2000 ký tự, không được để trống.
 - Nhân viên mở kênh "Thông báo": chỉ đọc, không có ô nhập tin. Backend cũng từ chối nếu cố gửi.
 
 ## 7. Các quyết định

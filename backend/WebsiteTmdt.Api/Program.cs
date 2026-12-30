@@ -2,10 +2,12 @@ using System.Security.Claims;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using WebsiteTmdt.Api.Data;
+using WebsiteTmdt.Api.Hubs;
 using WebsiteTmdt.Api.Models;
 using WebsiteTmdt.Api.Services;
 
@@ -58,6 +60,17 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         // Vé đúng rồi vẫn phải xem tài khoản có bị khóa, bị đổi vai trò hay đã đổi mật khẩu không. Nếu có thì API trả 401 như chưa đăng nhập.
         options.Events = new JwtBearerEvents
         {
+            // Trình duyệt không gắn được vé vào header khi mở kết nối SignalR, nên vé nằm trên địa chỉ.
+            // Chỉ nhận kiểu này ở đường chat, các API khác vẫn phải gửi vé trong header.
+            OnMessageReceived = context =>
+            {
+                if (context.HttpContext.Request.Path.StartsWithSegments(ChatHub.Url))
+                {
+                    context.Token = context.Request.Query["access_token"];
+                }
+
+                return Task.CompletedTask;
+            },
             OnTokenValidated = async context =>
             {
                 var authService = context.HttpContext.RequestServices.GetRequiredService<AuthService>();
@@ -86,6 +99,7 @@ builder.Services.AddScoped<OrderManagementService>();
 builder.Services.AddScoped<RevenueService>();
 builder.Services.AddScoped<AccountManagementService>();
 builder.Services.AddScoped<WorkTaskService>();
+builder.Services.AddScoped<ChatService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ProfileService>();
 builder.Services.AddScoped<ActivityService>();
@@ -103,6 +117,10 @@ builder.Services.AddHttpClient<GeocodingService>(client =>
     // Nominatim bắt buộc ghi rõ ứng dụng nào đang gọi.
     client.DefaultRequestHeaders.UserAgent.ParseAdd("WebsiteTmdtLogisticsDemo/1.0");
 });
+
+// SignalR giữ kết nối luôn mở để báo có tin nhắn mới. Có sẵn trong ASP.NET Core, không phải cài thêm.
+builder.Services.AddSignalR();
+builder.Services.AddSingleton<IUserIdProvider, UserIdProvider>();
 
 // Trả trạng thái đơn bằng chữ ("Pending") thay vì số, để frontend dễ đọc.
 builder.Services.AddControllers()
@@ -175,5 +193,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+// Vé hết hạn thì đóng kết nối luôn, giống như API trả 401.
+app.MapHub<ChatHub>(ChatHub.Url, options => options.CloseOnAuthenticationExpiration = true);
 
 app.Run();
