@@ -247,6 +247,172 @@ public class ChatTests : IClassFixture<ApiFactory>
             (await anonymous.GetAsync($"{ChatUrl}/conversations?access_token={GetToken(staff)}")).StatusCode);
     }
 
+    [Fact]
+    public async Task Group_IsSeenByAllMembers_AndMessagesReachThem()
+    {
+        var (creator, a, b) = (await CreateStaffAsync(), await CreateStaffAsync(), await CreateStaffAsync());
+        // Có số trùng và cả chính người tạo, nhóm vẫn chỉ có 3 người.
+        var group = await CreateGroupAsync(creator, "  Kho hàng ", GetUserId(a), GetUserId(a), GetUserId(b), GetUserId(creator));
+        Assert.Equal("Kho hàng", group.Name);
+        Assert.True(group.IsGroupCreator);
+
+        var members = await GetAsync<List<GroupMemberDto>>(a, $"groups/{group.Id}/members");
+        Assert.Equal(3, members.Count);
+        Assert.Equal(GetUserId(creator), members[0].Id);
+        Assert.Equal([true, false, false], members.Select(m => m.IsCreator));
+
+        await SendOkAsync(a, group.Id, "Chào nhóm");
+        var row = (await GetConversationsAsync(b)).Single(c => c.Id == group.Id);
+        Assert.Equal(1, row.UnreadCount);
+        Assert.False(row.IsGroupCreator);
+        Assert.Null(row.OtherUserId);
+    }
+
+    [Fact]
+    public async Task CreateGroup_WithoutOthersOrWithCustomer_Returns400()
+    {
+        var staff = await CreateStaffAsync();
+        var customer = await _factory.CreateClientWithRolesAsync(AppRoles.Customer);
+
+        foreach (var ids in new int[][] { [], [GetUserId(staff)], [GetUserId(customer)] })
+        {
+            var response = await staff.PostAsJsonAsync($"{ChatUrl}/groups", new { name = "Nhóm", memberIds = ids });
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        var noName = await staff.PostAsJsonAsync(
+            $"{ChatUrl}/groups", new { name = " ", memberIds = new[] { GetUserId(await CreateStaffAsync()) } });
+        Assert.Equal(HttpStatusCode.BadRequest, noName.StatusCode);
+    }
+
+    [Fact]
+    public async Task OnlyCreator_CanManageGroup()
+    {
+        var (creator, member) = (await CreateStaffAsync(), await CreateStaffAsync());
+        var id = (await CreateGroupAsync(creator, "Nhóm", GetUserId(member))).Id;
+        var newcomer = GetUserId(await CreateStaffAsync());
+
+        // Thành viên thường thì 403. Người ngoài, kể cả quản trị viên, thì 404 như thể nhóm không tồn tại.
+        foreach (var (client, expected) in new[]
+                 {
+                     (member, HttpStatusCode.Forbidden), (await CreateAdminAsync(), HttpStatusCode.NotFound)
+                 })
+        {
+            Assert.Equal(expected, await RenameAsync(client, id, "Đổi"));
+            Assert.Equal(expected, await AddMembersAsync(client, id, newcomer));
+            Assert.Equal(expected, await DeleteAsync(client, $"groups/{id}/members/{GetUserId(creator)}"));
+            Assert.Equal(expected, await DeleteAsync(client, $"groups/{id}"));
+        }
+
+        Assert.Equal(HttpStatusCode.NoContent, await RenameAsync(creator, id, "Tên mới"));
+        Assert.Equal("Tên mới", (await GetConversationsAsync(member)).Single(c => c.Id == id).Name);
+    }
+
+    [Fact]
+    public async Task AddedMember_SeesOldMessages_ButTheyAreNotUnread()
+    {
+        var (creator, a, late) = (await CreateStaffAsync(), await CreateStaffAsync(), await CreateStaffAsync());
+        var id = (await CreateGroupAsync(creator, "Nhóm", GetUserId(a))).Id;
+        await SendOkAsync(creator, id, "Tin cũ");
+
+        // Người đã ở trong nhóm thì bỏ qua.
+        Assert.Equal(HttpStatusCode.NoContent, await AddMembersAsync(creator, id, GetUserId(a), GetUserId(late)));
+        Assert.Single((await GetAsync<MessageListDto>(late, $"conversations/{id}/messages")).Items);
+        Assert.Equal(0, await GetAsync<int>(late, "unread-count"));
+        Assert.Equal(1, await GetAsync<int>(a, "unread-count"));
+
+        await SendOkAsync(a, id, "Tin mới");
+        Assert.Equal(1, await GetAsync<int>(late, "unread-count"));
+    }
+
+    [Fact]
+    public async Task LeavingOrRemovedMember_LosesAccess_ButTheirMessagesStay()
+    {
+        var (creator, a, b) = (await CreateStaffAsync(), await CreateStaffAsync(), await CreateStaffAsync());
+        var id = (await CreateGroupAsync(creator, "Nhóm", GetUserId(a), GetUserId(b))).Id;
+        await SendOkAsync(a, id, "Tin của A");
+        using var socketB = await ConnectHubAsync(GetToken(b));
+
+        Assert.Equal(HttpStatusCode.NoContent, await LeaveAsync(a, id));
+        Assert.Contains($"[{id}]", await WaitForEventAsync(socketB));
+        Assert.Equal(HttpStatusCode.NoContent, await DeleteAsync(creator, $"groups/{id}/members/{GetUserId(b)}"));
+        // Người bị xóa cũng được báo, để nhóm biến mất khỏi màn hình của họ.
+        Assert.Contains($"[{id}]", await WaitForEventAsync(socketB));
+
+        foreach (var former in new[] { a, b })
+        {
+            var read = await former.GetAsync($"{ChatUrl}/conversations/{id}/messages");
+            Assert.Equal(HttpStatusCode.NotFound, read.StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await SendAsync(former, id, "Còn đây")).StatusCode);
+            Assert.Equal(0, await GetAsync<int>(former, "unread-count"));
+        }
+
+        Assert.Single((await GetAsync<MessageListDto>(creator, $"conversations/{id}/messages")).Items);
+    }
+
+    [Fact]
+    public async Task Creator_CannotLeave_ButCanDeleteTheGroup()
+    {
+        var (creator, a) = (await CreateStaffAsync(), await CreateStaffAsync());
+        var id = (await CreateGroupAsync(creator, "Nhóm", GetUserId(a))).Id;
+        await SendOkAsync(a, id, "Tin");
+
+        Assert.Equal(HttpStatusCode.Conflict, await LeaveAsync(creator, id));
+        Assert.Equal(HttpStatusCode.Conflict, await DeleteAsync(creator, $"groups/{id}/members/{GetUserId(creator)}"));
+        Assert.Equal(HttpStatusCode.NoContent, await DeleteAsync(creator, $"groups/{id}"));
+
+        Assert.DoesNotContain(await GetConversationsAsync(a), c => c.Id == id);
+        await using var db = _database.CreateContext();
+        Assert.False(await db.Messages.AnyAsync(m => m.ConversationId == id));
+        Assert.False(await db.ConversationMembers.AnyAsync(m => m.ConversationId == id));
+    }
+
+    // Nếu lọt qua được thì có người xóa mất kênh Thông báo, hoặc kéo người thứ ba vào chat riêng.
+    [Fact]
+    public async Task GroupActions_DoNotWorkOnDirectChatOrAnnouncement()
+    {
+        var admin = await CreateAdminAsync();
+        var staff = await CreateStaffAsync();
+        var directId = (await OpenDirectAsync(admin, staff)).Id;
+        var channelId = (await GetConversationsAsync(admin))[0].Id;
+
+        foreach (var id in new[] { directId, channelId })
+        {
+            Assert.Equal(HttpStatusCode.NotFound, await RenameAsync(admin, id, "Đổi"));
+            Assert.Equal(HttpStatusCode.NotFound, await AddMembersAsync(admin, id, GetUserId(await CreateStaffAsync())));
+            Assert.Equal(HttpStatusCode.NotFound, await DeleteAsync(admin, $"groups/{id}/members/{GetUserId(staff)}"));
+            Assert.Equal(HttpStatusCode.NotFound, await LeaveAsync(staff, id));
+            Assert.Equal(HttpStatusCode.NotFound, await DeleteAsync(admin, $"groups/{id}"));
+        }
+    }
+
+    private static async Task<ConversationDto> CreateGroupAsync(HttpClient client, string name, params int[] memberIds)
+    {
+        var response = await client.PostAsJsonAsync($"{ChatUrl}/groups", new { name, memberIds });
+        response.EnsureSuccessStatusCode();
+        return (await response.Content.ReadFromJsonAsync<ConversationDto>(JsonOptions))!;
+    }
+
+    private static async Task<HttpStatusCode> RenameAsync(HttpClient client, int id, string name)
+    {
+        return (await client.PutAsJsonAsync($"{ChatUrl}/groups/{id}", new { name })).StatusCode;
+    }
+
+    private static async Task<HttpStatusCode> AddMembersAsync(HttpClient client, int id, params int[] userIds)
+    {
+        return (await client.PostAsJsonAsync($"{ChatUrl}/groups/{id}/members", new { userIds })).StatusCode;
+    }
+
+    private static async Task<HttpStatusCode> LeaveAsync(HttpClient client, int id)
+    {
+        return (await client.PostAsync($"{ChatUrl}/groups/{id}/leave", null)).StatusCode;
+    }
+
+    private static async Task<HttpStatusCode> DeleteAsync(HttpClient client, string path)
+    {
+        return (await client.DeleteAsync($"{ChatUrl}/{path}")).StatusCode;
+    }
+
     private Task<HttpClient> CreateStaffAsync() => CreateMemberAsync(AppRoles.Staff);
 
     private Task<HttpClient> CreateAdminAsync() => CreateMemberAsync(AppRoles.Staff, AppRoles.Admin);

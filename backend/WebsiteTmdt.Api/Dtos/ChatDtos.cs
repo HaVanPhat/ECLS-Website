@@ -22,6 +22,9 @@ public class ConversationDto
 
     // false thì giao diện ẩn ô nhập tin. Backend vẫn tự kiểm tra lại khi gửi.
     public required bool CanSend { get; set; }
+
+    // true thì giao diện hiện các nút quản lý nhóm. Chat riêng và kênh Thông báo luôn là false.
+    public required bool IsGroupCreator { get; set; }
 }
 
 public class MessageDto
@@ -64,6 +67,42 @@ public class OpenDirectChatRequest
 {
     [Required(ErrorMessage = "Vui lòng chọn người muốn chat.")]
     public int? UserId { get; set; }
+}
+
+public class CreateGroupRequest
+{
+    [Required(ErrorMessage = "Vui lòng nhập tên nhóm.")]
+    [MaxLength(100, ErrorMessage = "Tên nhóm tối đa 100 ký tự.")]
+    public string Name { get; set; } = "";
+
+    // Không cần ghi người tạo, hệ thống tự thêm.
+    [Required(ErrorMessage = "Vui lòng chọn thành viên.")]
+    [MinLength(1, ErrorMessage = "Vui lòng chọn ít nhất một thành viên.")]
+    [MaxLength(200, ErrorMessage = "Mỗi lần chỉ thêm được tối đa 200 người.")]
+    public List<int> MemberIds { get; set; } = [];
+}
+
+public class RenameGroupRequest
+{
+    [Required(ErrorMessage = "Vui lòng nhập tên nhóm.")]
+    [MaxLength(100, ErrorMessage = "Tên nhóm tối đa 100 ký tự.")]
+    public string Name { get; set; } = "";
+}
+
+public class AddGroupMembersRequest
+{
+    [Required(ErrorMessage = "Vui lòng chọn thành viên.")]
+    [MinLength(1, ErrorMessage = "Vui lòng chọn ít nhất một thành viên.")]
+    [MaxLength(200, ErrorMessage = "Mỗi lần chỉ thêm được tối đa 200 người.")]
+    public List<int> UserIds { get; set; } = [];
+}
+
+public class GroupMemberDto
+{
+    public required int Id { get; set; }
+    public required string FullName { get; set; }
+    public required string? AvatarUrl { get; set; }
+    public required bool IsCreator { get; set; }
 }
 
 public class SendMessageRequest

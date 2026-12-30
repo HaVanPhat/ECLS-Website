@@ -52,7 +52,14 @@ public class AuthorizationTests : IClassFixture<ApiFactory>
         { "POST", "/api/admin/chat/direct" },
         { "GET", "/api/admin/chat/conversations/1/messages" },
         { "POST", "/api/admin/chat/conversations/1/messages" },
-        { "POST", "/api/admin/chat/conversations/1/read" }
+        { "POST", "/api/admin/chat/conversations/1/read" },
+        { "POST", "/api/admin/chat/groups" },
+        { "PUT", "/api/admin/chat/groups/1" },
+        { "DELETE", "/api/admin/chat/groups/1" },
+        { "GET", "/api/admin/chat/groups/1/members" },
+        { "POST", "/api/admin/chat/groups/1/members" },
+        { "DELETE", "/api/admin/chat/groups/1/members/1" },
+        { "POST", "/api/admin/chat/groups/1/leave" }
     };
 
     // Nhân viên thường cũng không được gọi.
