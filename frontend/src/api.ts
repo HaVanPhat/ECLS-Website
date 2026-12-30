@@ -12,8 +12,13 @@ import type {
   AdminProductPage,
   Assignee,
   Category,
+  ChatbotHistoryItem,
+  ChatbotReply,
   CreateOrderRequest,
   CreateStaffRequest,
+  DocumentDetail,
+  DocumentLink,
+  Faq,
   GoogleSettings,
   LoginResponse,
   MapLocation,
@@ -231,6 +236,24 @@ export function findLocation(address: string): Promise<{ location: MapLocation |
 
 export function deleteAddress(id: number): Promise<null> {
   return sendRequest(`/api/addresses/${id}`, 'Không xóa được địa chỉ.', { method: 'DELETE' })
+}
+
+// ----- Chatbot, tài liệu và chính sách: không cần đăng nhập -----
+
+export function getFaqs(): Promise<Faq[]> {
+  return getJson('/api/chatbot/faqs')
+}
+
+export function askChatbot(message: string, history: ChatbotHistoryItem[]): Promise<ChatbotReply> {
+  return postJson('/api/chatbot/messages', { message, history })
+}
+
+export function getDocuments(): Promise<DocumentLink[]> {
+  return getJson('/api/documents')
+}
+
+export function getDocument(slug: string): Promise<DocumentDetail> {
+  return getJson(`/api/documents/${encodeURIComponent(slug)}`)
 }
 
 // ----- Trang quản trị: backend chỉ cho nhân viên và quản trị viên gọi -----

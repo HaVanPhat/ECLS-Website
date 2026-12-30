@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useAutoLogout } from '../useAutoLogout.ts'
+import ChatbotWidget from './chatbot/ChatbotWidget.tsx'
 import Footer from './Footer.tsx'
 import Header from './Header.tsx'
 
@@ -7,7 +8,8 @@ import Header from './Header.tsx'
 export default function Layout() {
   useAutoLogout()
   // Banner trang chủ rộng hết màn hình, nên trang chủ tự lo phần lề.
-  const isHome = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -16,6 +18,8 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      {/* Chatbot dành cho khách, nên trang quản trị không có. */}
+      {!pathname.startsWith('/admin') && <ChatbotWidget />}
       {/* Sang trang mới thì về đầu trang, bấm Quay lại thì về đúng chỗ cũ. */}
       <ScrollRestoration />
     </div>

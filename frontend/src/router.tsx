@@ -16,6 +16,7 @@ import AdminTaskPage from './pages/admin/AdminTaskPage.tsx'
 import AddressListPage from './pages/AddressListPage.tsx'
 import CartPage from './pages/CartPage.tsx'
 import CheckoutPage from './pages/CheckoutPage.tsx'
+import DocumentPage from './pages/DocumentPage.tsx'
 import HomePage from './pages/HomePage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
@@ -35,6 +36,8 @@ export const router = createBrowserRouter([
       { path: '/', element: <HomePage /> },
       { path: '/products', element: <ProductListPage /> },
       { path: '/about', element: <AboutPage /> },
+      // Không có slug thì chỉ hiện danh sách tài liệu.
+      { path: '/documents/:slug?', element: <DocumentPage /> },
       { path: '/products/:id', element: <ProductDetailPage /> },
       { path: '/cart', element: <CartPage /> },
       { path: '/checkout', element: <CheckoutPage /> },

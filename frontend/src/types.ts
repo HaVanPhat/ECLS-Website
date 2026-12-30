@@ -43,6 +43,44 @@ export type ProductDetail = {
   variants: ProductVariant[]
 }
 
+// Tài liệu và chính sách của web. slug là tên trên địa chỉ, ví dụ "chinh-sach-bao-mat".
+export type DocumentLink = {
+  slug: string
+  title: string
+}
+
+export type DocumentDetail = DocumentLink & {
+  content: string
+}
+
+export type Faq = {
+  question: string
+  answer: string
+}
+
+// Đơn hàng chatbot tra được: chỉ có trạng thái và tổng tiền.
+export type ChatbotOrder = {
+  id: number
+  status: OrderStatus
+  totalAmount: number
+  createdAt: string
+}
+
+export type ChatbotReply = {
+  text: string
+  // false là AI đang lỗi hoặc hết lượt.
+  isAiAvailable: boolean
+  products: ProductListItem[]
+  orders: ChatbotOrder[]
+  documents: DocumentLink[]
+}
+
+// Một câu cũ gửi kèm để AI hiểu câu hỏi tiếp theo.
+export type ChatbotHistoryItem = {
+  isFromUser: boolean
+  text: string
+}
+
 // Một điểm trên bản đồ: vĩ độ và kinh độ.
 export type MapLocation = {
   latitude: number

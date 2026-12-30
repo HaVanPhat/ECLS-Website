@@ -1,6 +1,6 @@
 # Danh sách use case
 
-> Trạng thái: bản 27, cập nhật 30/12/2026: thêm chi tiết chatbot gợi ý sản phẩm và câu hỏi thường gặp, đơn hàng không gửi cho AI (KH10, KH11, KH12, H16), chatbot tra cứu tài liệu và chính sách trên web (KH17). Bản 26, 30/12/2026: thêm chi tiết chat riêng, kênh Thông báo và nhóm chat (NV09 đến NV12, QT05). Bản 25, 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
+> Trạng thái: bản 28, cập nhật 30/12/2026: thêm khung chat trên web và trang tài liệu, chính sách (KH10, KH11, KH12, KH17). Bản 27, cập nhật 30/12/2026: thêm chi tiết chatbot gợi ý sản phẩm và câu hỏi thường gặp, đơn hàng không gửi cho AI (KH10, KH11, KH12, H16), chatbot tra cứu tài liệu và chính sách trên web (KH17). Bản 26, 30/12/2026: thêm chi tiết chat riêng, kênh Thông báo và nhóm chat (NV09 đến NV12, QT05). Bản 25, 30/12/2026: xóa hẳn sản phẩm chưa có trong đơn hàng (NV05), lọc sản phẩm theo giá, tồn kho, hiển thị, tìm danh mục, lọc tài khoản theo ngày tạo, dán ảnh sản phẩm (NV04, NV05, NV13). Bản 23, 26/12/2026: thêm trạng thái "Chưa xem" và số việc chưa xem trên menu (NV07, H15); công việc phải được quản trị viên duyệt mới hoàn thành (NV08, QT07, H13); ghim file giao việc và nộp file báo cáo, mọi nhân viên xem được (NV07, NV08, H14). Dùng để thiết kế database. Các quyết định ở mục 7 đều đã chốt.
 
 **Use case** là một việc mà người dùng làm được trên hệ thống để đạt một mục đích, ví dụ "Đặt hàng". Nó mô tả người dùng làm gì, chưa nói tới code hay bảng dữ liệu.
 
@@ -140,6 +140,8 @@ Cần có QT02 vì nhân viên không thể tự đăng ký.
 - Hỏi quá 10 câu một phút: báo chờ rồi hỏi tiếp.
 
 Câu hỏi thường gặp nằm trong file `Data/Faqs.json`, sửa file rồi chạy lại API. Cuộc trò chuyện không lưu vào database.
+
+Nút tròn mở khung chat có ở mọi trang trừ trang quản trị. Trình duyệt giữ cuộc trò chuyện tới khi đóng tab. Đăng xuất hoặc đổi tài khoản thì xóa, để người dùng sau không thấy đơn hàng của người trước.
 
 ### KH17. Hỏi chatbot về tài liệu và chính sách
 
